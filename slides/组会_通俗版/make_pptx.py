@@ -47,6 +47,15 @@ W, H = 13.333, 7.5  # 英寸
 prs = Presentation()
 prs.slide_width = Inches(W)
 prs.slide_height = Inches(H)
+
+# 关键：python-pptx 的默认模板是 4:3，直接改 width/height 会让
+# <p:sldSz cx=.. cy=.. type="screen4x3"/> 的属性与尺寸自相矛盾，
+# PowerPoint 会因此报“内容有问题”。这里把 type 一并改对。
+from pptx.oxml.ns import qn as _qn
+_sldSz = prs.part._element.find(_qn("p:sldSz"))
+if _sldSz is not None:
+    _sldSz.set("type", "screen16x9")
+
 BLANK = prs.slide_layouts[6]
 
 
@@ -115,13 +124,9 @@ def rect(s, x, y, w, h, fill=None, line=None, lw=1.2, radius=None, shadow=False)
     else:
         shp.line.color.rgb = line
         shp.line.width = Pt(lw)
+    # shadow.inherit = False 时 python-pptx 会自动写入空 <a:effectLst/>，
+    # 不要再手动 append —— 否则同一元素出现两次，且破坏 spPr 的子元素顺序。
     shp.shadow.inherit = shadow
-    if not shadow:
-        try:
-            spPr = shp._element.spPr
-            effectLst = etree.SubElement(spPr, qn("a:effectLst"))
-        except Exception:
-            pass
     shp.text_frame.word_wrap = True
     return shp
 

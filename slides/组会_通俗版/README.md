@@ -14,6 +14,7 @@
 | `make_pptx.py` | 生成 PPT（python-pptx）；改字改色改版从这里改 |
 | `export_notes.py` | 把 PPT 备注导出成 Markdown 讲稿 |
 | `preview_render.py` | 自检用：把 PPTX 粗略渲染成 PNG，检查排版溢出 |
+| `validate_pptx.py` | 自检用：按 OOXML 规则校验，抓 PowerPoint 会报“内容有问题”的缺陷 |
 | `preview/` | 自检渲染结果（可删，不影响成品） |
 
 ## 重新生成
@@ -23,7 +24,13 @@ pip install python-pptx matplotlib pillow
 python3 make_figures.py     # 生成 figures/*.png
 python3 make_pptx.py        # 生成 pptx
 python3 export_notes.py     # 导出讲稿
+python3 validate_pptx.py    # 交付前必跑：校验 PPTX 结构是否合法
 ```
+
+> ⚠️ **改 `prs.slide_width/height` 时必须同步改 `p:sldSz@type`**
+> python-pptx 的默认模板是 4:3，只改宽高会留下 `type="screen4x3"`，
+> 与 16:9 的实际尺寸自相矛盾，PowerPoint 打开即报“内容有问题，是否修复”。
+> `make_pptx.py` 里已处理，`validate_pptx.py` 会检查这一项。
 
 字体：插图脚本默认找 `~/.fonts/NotoSansSC-Regular.otf`（没有则回退 DejaVu，中文会变方块）。
 PPT 里的字体写的是 **Microsoft YaHei**，用 Windows 版 PowerPoint 打开即为最终效果。
