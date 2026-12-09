@@ -279,17 +279,19 @@ def fig_teacher_student():
 def fig_matrix_iq():
     fig, ax = new_fig(12.8, 6.6)
 
-    box(ax, 0.35, 3.62, 3.80, 2.56, TEAL_P, ec=TEAL, lw=1.6)
-    txt(ax, 2.25, 5.79, "① 脑电变成“指纹”", size=15, weight="bold", color=TEAL, ha="center")
-    txt(ax, 2.25, 4.55, "每 1 秒脑电\n→ 一串 512 个数字\n（位置相近 = 听感相似）", size=14.5,
-        color=INK2, ha="center", va="center", linespacing=1.8)
+    # ---- 左：两张说明卡（右边界 3.97，给行标签留出 3.97~4.72 的空隙）----
+    box(ax, 0.42, 3.55, 3.55, 2.52, TEAL_P, ec=TEAL, lw=1.6)
+    txt(ax, 2.20, 5.72, "① 脑电变成“指纹”", size=15, weight="bold", color=TEAL, ha="center")
+    txt(ax, 2.20, 4.62, "每 1 秒脑电\n→ 一串 512 个数字\n（位置相近 = 听感相似）", size=14.5,
+        color=INK2, ha="center", va="center", linespacing=1.75)
 
-    box(ax, 0.35, 0.72, 3.80, 2.56, AMBER_P, ec=AMBER, lw=1.6)
-    txt(ax, 2.25, 2.88, "② 音乐也变成“指纹”", size=15, weight="bold", color=AMBER, ha="center")
-    txt(ax, 2.25, 1.8, "用现成音频模型（Whisper）\n同一条音频 → 一个音乐指纹\n（这个模型不参与训练）", size=14.5,
-        color=INK2, ha="center", va="center", linespacing=1.8)
+    box(ax, 0.42, 0.62, 3.55, 2.52, AMBER_P, ec=AMBER, lw=1.6)
+    txt(ax, 2.20, 2.79, "② 音乐也变成“指纹”", size=15, weight="bold", color=AMBER, ha="center")
+    txt(ax, 2.20, 1.82, "用现成音频模型（Whisper）\n同一条音频 → 一个音乐指纹\n（这个模型不参与训练）", size=14.5,
+        color=INK2, ha="center", va="center", linespacing=1.75)
 
-    mx, my, cell = 4.62, 0.86, 1.04
+    # ---- 中：4×4 相似度矩阵（4.80 ~ 8.92）----
+    mx, top, cell = 4.80, 5.42, 1.03
     vals = np.array([[0.91, 0.12, -0.05, 0.21],
                      [0.08, 0.88, 0.19, -0.11],
                      [0.17, -0.03, 0.94, 0.09],
@@ -297,38 +299,41 @@ def fig_matrix_iq():
     for r in range(4):
         for c in range(4):
             v = vals[r, c]
-            if r == c:
-                fc = "#FCA5A5"; ec = ROSE; lw = 2.0
-            else:
-                fc = (0.965, 0.965, 0.945, 1); ec = "#E7E5E4"; lw = 0.8
-            box(ax, mx + c * cell, my + (3 - r) * cell, cell - 0.05, cell - 0.05,
-                fc, ec=ec, lw=lw, r=0.06)
-            txt(ax, mx + (c + 0.5) * cell - 0.025, my + (4 - r - 0.5) * cell,
-                f"{v:.2f}", size=14.5, ha="center",
-                color="white" if r == c else MUTE,
-                weight="bold" if r == c else "normal")
+            diag = (r == c)
+            fc, ec, lw = ("#FCA5A5", ROSE, 2.0) if diag else ((0.965, 0.965, 0.945, 1), "#E7E5E4", 0.8)
+            y = top - (r + 1) * cell
+            box(ax, mx + c * cell, y, cell - 0.06, cell - 0.06, fc, ec=ec, lw=lw, r=0.06)
+            txt(ax, mx + (c + 0.5) * cell - 0.03, y + (cell - 0.06) / 2, f"{v:.2f}", size=14.5,
+                ha="center", color="#7F1D1D" if diag else MUTE,
+                weight="bold" if diag else "normal")
 
     for c in range(4):
-        txt(ax, mx + (c + 0.5) * cell - 0.025, my + 4 * cell + 0.30, f"音乐{c+1}", size=14.5,
+        txt(ax, mx + (c + 0.5) * cell - 0.03, top + 0.30, f"音乐{c+1}", size=14.5,
             ha="center", color=AMBER, weight="bold")
-    for r in range(4):
-        txt(ax, mx - 0.2, my + (4 - r - 0.5) * cell, f"脑电{r+1}", size=14.5,
-            ha="right", color=TEAL, weight="bold")
-    txt(ax, mx + 2 * cell, my + 4 * cell + 0.72, "两两之间算“有多像”", size=14.5,
+    txt(ax, mx + 2 * cell, top + 0.66, "两两之间算“有多像”", size=14.5,
         ha="center", color=INK2, weight="bold")
 
-    bx = 9.5
-    box(ax, bx, 3.55, 2.95, 2.15, "white", ec=ROSE, lw=1.6)
-    txt(ax, bx + 1.47, 5.37, "训练目标", size=14.5, color=ROSE, ha="center", weight="bold")
-    txt(ax, bx + 1.47, 4.55, "每一行里，\n对角线那个格子\n必须是最高分", size=14.5, ha="center",
+    # 行标签：右对齐在 4.64，与左卡留出≥0.15 的空隙
+    for r in range(4):
+        txt(ax, 4.64, top - (r + 0.5) * cell, f"脑电{r+1}", size=14.5,
+            ha="right", color=TEAL, weight="bold")
+
+    # 图例：与矩阵底部（1.30）拉开距离
+    txt(ax, mx + 2 * cell, 0.62, "红色 = 正确配对（同一个人、同一秒的脑电与音乐）",
+        size=14.5, color=ROSE, ha="center")
+
+    # ---- 右：两张结论卡（9.22 ~ 12.38）----
+    bx = 9.22
+    box(ax, bx, 3.62, 3.16, 2.20, "white", ec=ROSE, lw=1.6)
+    txt(ax, bx + 1.58, 5.44, "训练目标", size=14.5, color=ROSE, ha="center", weight="bold")
+    txt(ax, bx + 1.58, 4.55, "每一行里，\n对角线那个格子\n必须是最高分", size=14.5, ha="center",
         va="center", weight="bold", linespacing=1.7)
 
-    box(ax, bx, 0.72, 2.95, 2.15, "white", ec=MUTE, lw=1.2)
-    txt(ax, bx + 1.47, 2.54, "本质是一道选择题", size=14.5, color=INK2, ha="center", weight="bold")
-    txt(ax, bx + 1.47, 1.72, "batch 有多大，\n就是“几选一”。\n真实实验里 = 50 选 1", size=14.5,
+    box(ax, bx, 0.82, 3.16, 2.20, "white", ec=MUTE, lw=1.2)
+    txt(ax, bx + 1.58, 2.64, "本质是一道选择题", size=14.5, color=INK2, ha="center", weight="bold")
+    txt(ax, bx + 1.58, 1.72, "batch 有多大，\n就是“几选一”。\n真实实验里 = 50 选 1", size=14.5,
         ha="center", va="center", color=INK2, linespacing=1.7)
 
-    txt(ax, mx + 2 * cell, 0.42, "红色 = 正确配对（同一个人、同一秒的脑电与音乐）", size=14.5, color=ROSE, ha="center")
     save(fig, "05_matrix.png")
 
 
