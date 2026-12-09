@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="ending" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">五 · 讨论</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">可核验项与讨论</text>
+  </g>
+  <g id="text" data-pptx-bounds="72 186 1136 84">
+    <text x="72" y="212" font-size="21" fill="#44403C">生成的音频仅以脑电窗口为条件，生成链路不含原曲输入。</text>
+    <text x="72" y="252" font-size="21" fill="#44403C">全部指标基于同一测试划分（seed 42，5%），实验记录可复核。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">15</text>
+  </g>
+</svg>

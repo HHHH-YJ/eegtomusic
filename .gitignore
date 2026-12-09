@@ -1,19 +1,20 @@
-# 大文件 / 数据 / 结果 / 缓存 —— 不入库
+# 数据 / 权重 / 缓存 —— 不入库
 data/
 eeg_music_work/
-*.npy
-*.wav
-*.mat
-*.pt
+hf_cache/
 wandb/
+EEG-to-Music/wandb/
 cache/
+*.npy
+*.pt
+*.mat
+*.wav
+*.flac
+*.mp3
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# 内层 EEG-to-Music 是独立 git 仓库（jqin4749/EEG-to-Music clone），代码版本控制在内层做
-EEG-to-Music/
-
-# 临时
-周报_temp.html
-*_smoke_tmp/
+# 生成中间物
+projects/
+*.html

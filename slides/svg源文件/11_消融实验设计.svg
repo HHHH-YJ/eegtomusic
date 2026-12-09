@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">四 · 消融设计</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">消融实验设计</text>
+  </g>
+  <g id="bullets" data-pptx-bounds="72 186 1136 160">
+    <text x="72" y="212" font-size="18" fill="#44403C">· 控制变量：固定预训练权重、数据划分与超参</text>
+    <text x="72" y="254" font-size="18" fill="#44403C">· 每点只改动一个变量，其余保持一致</text>
+    <text x="72" y="296" font-size="18" fill="#44403C">· 判据：pair-acc 提升超过 3 个百分点</text>
+    <text x="72" y="338" font-size="18" fill="#44403C">· 同步记录 train-test gap 以排除过拟合</text>
+  </g>
+  <g id="kv" data-pptx-bounds="72 374 1136 130">
+    <text x="72" y="402" font-size="21" fill="#78716C" font-family="Consolas">pooling</text>
+    <text x="380" y="402" font-size="21" fill="#44403C">mean → max</text>
+    <text x="72" y="448" font-size="21" fill="#78716C" font-family="Consolas">窗口</text>
+    <text x="380" y="448" font-size="21" fill="#44403C">1 s → 2 s</text>
+    <text x="72" y="494" font-size="21" fill="#78716C" font-family="Consolas">patch</text>
+    <text x="380" y="494" font-size="21" fill="#44403C">50 → 25</text>
+  </g>
+  <g id="note" data-pptx-bounds="72 542 1136 60">
+    <text x="72" y="578" font-size="16" fill="#78716C">目的在于逐一排除可调环节，而非寻找最优配置。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">11</text>
+  </g>
+</svg>

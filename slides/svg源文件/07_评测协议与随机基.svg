@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">三 · 评测协议</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">评测协议与随机基线</text>
+  </g>
+  <g id="table" data-pptx-bounds="72 186 1136 298">
+    <rect x="72" y="194" width="1136" height="40" rx="6" fill="#F3F0EA"/>
+    <text x="88" y="222" font-size="16" fill="#78716C" font-family="Consolas">指标</text>
+    <text x="430" y="222" font-size="16" fill="#78716C" font-family="Consolas">定义</text>
+    <text x="720" y="222" font-size="16" fill="#78716C" font-family="Consolas">随机基线</text>
+    <text x="960" y="222" font-size="16" fill="#78716C" font-family="Consolas">考核目标</text>
+    <text x="88" y="268" font-size="21" fill="#44403C" font-family="Consolas">50-way</text>
+    <text x="430" y="268" font-size="21" fill="#44403C" font-family="Consolas">50 候选检索，正样本同一时段</text>
+    <text x="720" y="268" font-size="21" fill="#44403C" font-family="Consolas">2.0%</text>
+    <text x="960" y="268" font-size="21" fill="#44403C" font-family="Consolas">时段级定位</text>
+    <line x1="72" y1="284" x2="1208" y2="284" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="88" y="326" font-size="21" fill="#44403C" font-family="Consolas">14-way</text>
+    <text x="430" y="326" font-size="21" fill="#44403C" font-family="Consolas">同上，候选数 14</text>
+    <text x="720" y="326" font-size="21" fill="#44403C" font-family="Consolas">7.1%</text>
+    <text x="960" y="326" font-size="21" fill="#44403C" font-family="Consolas">粗粒度检索</text>
+    <line x1="72" y1="342" x2="1208" y2="342" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="88" y="384" font-size="21" fill="#44403C" font-family="Consolas">Genre</text>
+    <text x="430" y="384" font-size="21" fill="#44403C" font-family="Consolas">生成音频 10 类风格分类</text>
+    <text x="720" y="384" font-size="21" fill="#44403C" font-family="Consolas">10.0%</text>
+    <text x="960" y="384" font-size="21" fill="#44403C" font-family="Consolas">风格一致性</text>
+    <line x1="72" y1="400" x2="1208" y2="400" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="88" y="442" font-size="21" fill="#44403C" font-family="Consolas">CLAP</text>
+    <text x="430" y="442" font-size="21" fill="#44403C" font-family="Consolas">生成音频与原曲语义相似度</text>
+    <text x="720" y="442" font-size="21" fill="#44403C" font-family="Consolas">—</text>
+    <text x="960" y="442" font-size="21" fill="#44403C" font-family="Consolas">语义保真</text>
+    <line x1="72" y1="458" x2="1208" y2="458" stroke="#E2DCD3" stroke-width="1"/>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">07</text>
+  </g>
+</svg>

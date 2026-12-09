@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">四 · 瓶颈定位</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">指标解耦：从 36.2% 到 94.5%</text>
+  </g>
+  <g id="nest" data-pptx-bounds="72 190 480 380">
+    <rect x="72" y="190" width="480" height="380" rx="10" fill="#F3F0EA"/>
+    <text x="100" y="222" font-size="14" fill="#78716C" font-family="Consolas">song-acc　同歌即判对</text>
+    <text x="100" y="274" font-size="40" fill="#1C1917" font-family="Consolas">94.5%</text>
+    <rect x="140" y="308" width="330" height="180" rx="10" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+    <text x="166" y="342" font-size="14" fill="#B45309" font-family="Consolas">pair-acc　同秒才判对</text>
+    <text x="166" y="400" font-size="40" fill="#B45309" font-family="Consolas">36.2%</text>
+    <text x="166" y="440" font-size="12" fill="#78716C" font-family="Consolas">= 50-way 指标</text>
+  </g>
+  <g id="kv" data-pptx-bounds="580 190 636 288">
+    <text x="580" y="222" font-size="14" fill="#B45309" font-family="Consolas" letter-spacing="2">诊断统计</text>
+    <line x1="580" y1="234" x2="1208" y2="234" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="580" y="276" font-size="21" fill="#78716C">pair − song 差值</text>
+    <text x="940" y="276" font-size="21" fill="#1C1917" font-family="Consolas">0.584</text>
+    <line x1="580" y1="290" x2="1208" y2="290" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="580" y="332" font-size="21" fill="#78716C">top-5 / top-10</text>
+    <text x="940" y="332" font-size="21" fill="#1C1917" font-family="Consolas">91.3% / 97.4%</text>
+    <line x1="580" y1="346" x2="1208" y2="346" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="580" y="388" font-size="21" fill="#78716C">sim-gap 均值</text>
+    <text x="940" y="388" font-size="21" fill="#1C1917" font-family="Consolas">−0.371</text>
+    <line x1="580" y1="402" x2="1208" y2="402" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="580" y="444" font-size="21" fill="#78716C">正配对被压制占比</text>
+    <text x="940" y="444" font-size="21" fill="#1C1917" font-family="Consolas">63.6%</text>
+    <line x1="580" y1="458" x2="1208" y2="458" stroke="#E2DCD3" stroke-width="1"/>
+  </g>
+  <g id="note" data-pptx-bounds="580 494 636 72">
+    <text x="580" y="530" font-size="16" fill="#78716C">排序已接近正确，失效环节是绝对定位而非检索能力。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">09</text>
+  </g>
+</svg>

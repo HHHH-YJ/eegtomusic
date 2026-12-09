@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">五 · 局限与方向</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">局限与后续方向</text>
+  </g>
+  <g id="bullets" data-pptx-bounds="72 186 1136 160">
+    <text x="72" y="212" font-size="18" fill="#44403C">· 结论基于 NMED 单一数据源与 1 s 窗口设定</text>
+    <text x="72" y="254" font-size="18" fill="#44403C">· CLAP 与感知质量相关但不等价，缺少人评</text>
+    <text x="72" y="296" font-size="18" fill="#44403C">· 未覆盖跨被试与跨数据集泛化</text>
+    <text x="72" y="338" font-size="18" fill="#44403C">· 生成端为冻结的通用模型，未做条件空间微调</text>
+  </g>
+  <g id="kv" data-pptx-bounds="72 374 1136 92">
+    <text x="72" y="402" font-size="21" fill="#78716C" font-family="Consolas">方向</text>
+    <text x="380" y="402" font-size="21" fill="#44403C">上下文与位置编码 / 跨被试 / 换信号源</text>
+    <text x="72" y="448" font-size="21" fill="#78716C" font-family="Consolas">风险</text>
+    <text x="380" y="448" font-size="21" fill="#44403C">加宽窗口降低样本数，需同步控制过拟合</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">14</text>
+  </g>
+</svg>

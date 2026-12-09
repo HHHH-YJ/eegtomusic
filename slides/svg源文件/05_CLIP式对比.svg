@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">二 · 对齐</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">CLIP 式对比对齐</text>
+  </g>
+  <g id="bullets" data-pptx-bounds="72 190 600 250">
+    <text x="72" y="224" font-size="21" fill="#44403C">· 对称 InfoNCE：脑电→音频 与 音频→脑电</text>
+    <text x="72" y="266" font-size="21" fill="#44403C">· 温度系数 1/0.07，logit scale 可学习</text>
+    <text x="72" y="308" font-size="21" fill="#44403C">· 音乐编码器冻结，作为不动的对齐锚</text>
+    <text x="72" y="350" font-size="21" fill="#44403C">· batch 大小即每行负样本数</text>
+  </g>
+  <g id="note" data-pptx-bounds="72 450 600 80">
+    <rect x="72" y="456" width="600" height="64" rx="10" fill="#FBEEDD"/>
+    <text x="96" y="498" font-size="16" fill="#7C2D12">目标：使每一行的正样本相似度成为该行最大值。</text>
+  </g>
+  <g id="matrix" data-pptx-bounds="700 190 508 360">
+    <rect x="700" y="190" width="508" height="360" rx="10" fill="#F3F0EA"/>
+    <text x="724" y="216" font-size="12" fill="#78716C" font-family="Consolas">相似度矩阵 · 对角线为正确配对</text>
+    <rect x="760" y="236" width="296" height="296" fill="#FFFFFF" stroke="#E2DCD3"/>
+    <line x1="834" y1="236" x2="834" y2="532" stroke="#E2DCD3" stroke-width="1"/>
+    <line x1="760" y1="310" x2="1056" y2="310" stroke="#E2DCD3" stroke-width="1"/>
+    <line x1="908" y1="236" x2="908" y2="532" stroke="#E2DCD3" stroke-width="1"/>
+    <line x1="760" y1="384" x2="1056" y2="384" stroke="#E2DCD3" stroke-width="1"/>
+    <line x1="982" y1="236" x2="982" y2="532" stroke="#E2DCD3" stroke-width="1"/>
+    <line x1="760" y1="458" x2="1056" y2="458" stroke="#E2DCD3" stroke-width="1"/>
+    <rect x="762" y="238" width="70" height="70" fill="#FBEEDD"/>
+    <text x="797" y="282" font-size="18" fill="#B45309" font-family="Consolas" text-anchor="middle">0.9</text>
+    <rect x="836" y="312" width="70" height="70" fill="#FBEEDD"/>
+    <text x="871" y="356" font-size="18" fill="#B45309" font-family="Consolas" text-anchor="middle">0.8</text>
+    <rect x="910" y="386" width="70" height="70" fill="#FBEEDD"/>
+    <text x="945" y="430" font-size="18" fill="#B45309" font-family="Consolas" text-anchor="middle">0.7</text>
+    <rect x="984" y="460" width="70" height="70" fill="#FBEEDD"/>
+    <text x="1019" y="504" font-size="18" fill="#B45309" font-family="Consolas" text-anchor="middle">0.9</text>
+    <text x="1170" y="552" font-size="12" fill="#78716C" font-family="Consolas" text-anchor="end">行 = 脑电 · 列 = 音频</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">05</text>
+  </g>
+</svg>

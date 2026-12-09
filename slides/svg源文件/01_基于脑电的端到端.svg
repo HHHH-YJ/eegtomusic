@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="cover" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <rect id="block" data-pptx-role="decoration" x="880" y="0" width="400" height="720" fill="#B45309"/>
+  <g id="ct" data-pptx-bounds="72 120 760 196">
+    <text x="72" y="158" font-size="14" fill="#B45309" font-family="Consolas" letter-spacing="3">复现报告 · 组会汇报</text>
+    <text x="72" y="240" font-size="48" fill="#1C1917" font-family="SimHei">基于脑电的端到端音乐生成</text>
+    <text x="72" y="306" font-size="48" fill="#1C1917" font-family="SimHei">：复现与边界分析</text>
+  </g>
+  <g id="cs" data-pptx-bounds="72 324 760 52">
+    <text x="72" y="358" font-size="21" fill="#78716C">EEG-to-Music（Qing et al., 2026, arXiv:2606.04040）复现报告</text>
+  </g>
+  <g id="stats" data-pptx-bounds="72 420 760 200">
+    <line x1="72" y1="410" x2="800" y2="410" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="72" y="462" font-size="18" fill="#44403C">4 项指标，3 项达或超原文</text>
+    <text x="452" y="462" font-size="18" fill="#44403C">50-way 36.5% / 48.7%</text>
+    <text x="72" y="540" font-size="18" fill="#44403C">11 组对照实验</text>
+    <text x="452" y="540" font-size="18" fill="#44403C">结论：片段级信息上界</text>
+  </g>
+  <g id="blocktext" data-pptx-bounds="920 240 320 260">
+    <text x="960" y="300" font-size="16" fill="#FDE7CE" font-family="Consolas">50-way</text>
+    <text x="960" y="374" font-size="48" fill="#FFFFFF" font-family="Consolas">36.5%</text>
+    <text x="960" y="412" font-size="16" fill="#FDE7CE" font-family="Consolas">/ 原文 48.7%</text>
+    <text x="960" y="472" font-size="16" fill="#FFFFFF">主要差距所在</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">01</text>
+  </g>
+</svg>

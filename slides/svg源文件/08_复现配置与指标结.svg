@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">三 · 复现结果</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">复现配置与指标结果</text>
+  </g>
+  <g id="kv" data-pptx-bounds="72 186 1136 130">
+    <text x="72" y="214" font-size="21" fill="#78716C" font-family="Consolas">预训练</text>
+    <text x="380" y="214" font-size="21" fill="#44403C">40k steps / bs 64</text>
+    <text x="72" y="260" font-size="21" fill="#78716C" font-family="Consolas">对齐</text>
+    <text x="380" y="260" font-size="21" fill="#44403C">30k steps / bs 128（原文 500）</text>
+    <text x="72" y="306" font-size="21" fill="#78716C" font-family="Consolas">硬件</text>
+    <text x="380" y="306" font-size="21" fill="#44403C">RTX 3090 24 GB</text>
+  </g>
+  <g id="table" data-pptx-bounds="72 340 1136 298">
+    <rect x="72" y="348" width="1136" height="40" rx="6" fill="#F3F0EA"/>
+    <text x="88" y="376" font-size="16" fill="#78716C" font-family="Consolas">指标</text>
+    <text x="430" y="376" font-size="16" fill="#78716C" font-family="Consolas">本复现</text>
+    <text x="720" y="376" font-size="16" fill="#78716C" font-family="Consolas">原文</text>
+    <text x="960" y="376" font-size="16" fill="#78716C" font-family="Consolas">判定</text>
+    <text x="88" y="422" font-size="21" fill="#44403C" font-family="Consolas">CLAP Score</text>
+    <text x="430" y="422" font-size="21" fill="#44403C" font-family="Consolas">0.686</text>
+    <text x="720" y="422" font-size="21" fill="#44403C" font-family="Consolas">0.683</text>
+    <text x="960" y="422" font-size="21" fill="#44403C" font-family="Consolas">达标</text>
+    <line x1="72" y1="438" x2="1208" y2="438" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="88" y="480" font-size="21" fill="#44403C" font-family="Consolas">14-way ID</text>
+    <text x="430" y="480" font-size="21" fill="#44403C" font-family="Consolas">86.2%</text>
+    <text x="720" y="480" font-size="21" fill="#44403C" font-family="Consolas">69.2%</text>
+    <text x="960" y="480" font-size="21" fill="#44403C" font-family="Consolas">超越</text>
+    <line x1="72" y1="496" x2="1208" y2="496" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="88" y="538" font-size="21" fill="#44403C" font-family="Consolas">10-way Genre</text>
+    <text x="430" y="538" font-size="21" fill="#44403C" font-family="Consolas">20.0%</text>
+    <text x="720" y="538" font-size="21" fill="#44403C" font-family="Consolas">20.3%</text>
+    <text x="960" y="538" font-size="21" fill="#44403C" font-family="Consolas">持平</text>
+    <line x1="72" y1="554" x2="1208" y2="554" stroke="#E2DCD3" stroke-width="1"/>
+    <rect x="72" y="562" width="1136" height="46" rx="6" fill="#FBEEDD"/>
+    <text x="88" y="596" font-size="21" fill="#B45309" font-family="Consolas">50-way ID</text>
+    <text x="430" y="596" font-size="21" fill="#B45309" font-family="Consolas">36.5%</text>
+    <text x="720" y="596" font-size="21" fill="#44403C" font-family="Consolas">48.7%</text>
+    <text x="960" y="596" font-size="21" fill="#44403C" font-family="Consolas">落后 12.2 pp</text>
+    <line x1="72" y1="612" x2="1208" y2="612" stroke="#E2DCD3" stroke-width="1"/>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">08</text>
+  </g>
+</svg>

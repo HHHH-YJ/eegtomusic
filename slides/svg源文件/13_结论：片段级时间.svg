@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">五 · 结论</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">结论：片段级时间锚定的信息上界</text>
+  </g>
+  <g id="items" data-pptx-bounds="72 190 1136 240">
+    <rect x="72" y="210" width="1136" height="86" rx="10" fill="#1C1917"/>
+    <text x="104" y="244" font-size="14" fill="#FDE7CE" font-family="Consolas" letter-spacing="2">结论一</text>
+    <text x="104" y="278" font-size="24" fill="#FFFFFF">pair-acc 的上限由窗口内片段可分辨性决定，而非训练配置</text>
+    <rect x="72" y="314" width="1136" height="86" rx="10" fill="#F3F0EA"/>
+    <text x="104" y="348" font-size="14" fill="#B45309" font-family="Consolas" letter-spacing="2">结论二</text>
+    <text x="104" y="382" font-size="24" fill="#1C1917">song-level 94.5% 代表当前信号条件下可达的能力</text>
+  </g>
+  <g id="note" data-pptx-bounds="72 460 1136 70">
+    <text x="72" y="498" font-size="16" fill="#78716C">负样本量、损失形式、编码器结构、对齐目标、聚合方式、窗口长度与切分粒度均已逐项排除。</text>
+  </g>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">13</text>
+  </g>
+</svg>

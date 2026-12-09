@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">二 · 预训练</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">DINO 自蒸馏：无标签表征学习</text>
+  </g>
+  <g id="bullets" data-pptx-bounds="72 190 600 280">
+    <text x="72" y="224" font-size="21" fill="#44403C">· 多视角：2 global（8 s）+ 8 local（2–4 s）</text>
+    <text x="72" y="266" font-size="21" fill="#44403C">· 学生以局部视角拟合教师的全局输出</text>
+    <text x="72" y="308" font-size="21" fill="#44403C">· 教师参数由学生参数 EMA 更新（0.996 → 1.0）</text>
+    <text x="72" y="350" font-size="21" fill="#44403C">· centering 抑制单维主导，sharpening 抑制均匀分布</text>
+    <text x="72" y="392" font-size="21" fill="#44403C">· 通道级 token：Conv2d 核 (1, p)，不混合通道</text>
+  </g>
+  <g id="note" data-pptx-bounds="72 480 600 80">
+    <rect x="72" y="486" width="600" height="64" rx="10" fill="#FBEEDD"/>
+    <text x="96" y="528" font-size="16" fill="#7C2D12">教师不接收梯度是防坍缩的关键：两侧同时可动会退化到常数解。</text>
+  </g>
+  <g id="figure" data-pptx-bounds="700 190 508 340">
+    <rect x="700" y="190" width="508" height="340" rx="10" fill="#F3F0EA"/>
+    <text x="724" y="218" font-size="12" fill="#78716C" font-family="Consolas">全局视角</text>
+    <rect x="724" y="228" width="460" height="22" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <rect x="724" y="258" width="460" height="22" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="724" y="314" font-size="12" fill="#78716C" font-family="Consolas">局部视角</text>
+    <rect x="724" y="324" width="104" height="20" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <rect x="840" y="324" width="104" height="20" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <rect x="956" y="324" width="104" height="20" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <rect x="724" y="392" width="210" height="86" rx="8" fill="#B45309" />
+    <text x="829" y="428" font-size="21" fill="#FFFFFF" font-family="SimHei" text-anchor="middle">教师</text>
+    <text x="829" y="456" font-size="12" fill="#FDE7CE" font-family="Consolas" text-anchor="middle">无梯度 · EMA</text>
+    <rect x="974" y="392" width="210" height="86" rx="8" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1.5"/>
+    <text x="1079" y="428" font-size="21" fill="#1C1917" font-family="SimHei" text-anchor="middle">学生</text>
+    <text x="1079" y="456" font-size="12" fill="#78716C" font-family="Consolas" text-anchor="middle">梯度更新</text>
+    <line x1="934" y1="435" x2="962" y2="435" stroke="#B45309" stroke-width="2" marker-end="url(#f2)"/>
+    <line x1="829" y1="280" x2="829" y2="380" stroke="#B45309" stroke-width="1.5" marker-end="url(#f2)"/>
+  </g>
+  <defs><marker id="f2" orient="auto" markerWidth="9" markerHeight="7" refX="8" refY="3.5"><polygon points="0,0 9,3.5 0,7" fill="#B45309"/></marker></defs>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">04</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei">
+  <rect id="bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FBFAF7"/>
+  <g id="title" data-pptx-bounds="72 56 1136 108">
+    <text x="72" y="84" font-size="16" fill="#B45309" font-family="Consolas" letter-spacing="2">二 · 生成</text>
+    <text x="72" y="138" font-size="36" fill="#1C1917" font-family="SimHei">岭回归 + AudioLDM：条件生成而非波形重建</text>
+  </g>
+  <g id="bullets" data-pptx-bounds="72 190 600 220">
+    <text x="72" y="224" font-size="21" fill="#44403C">· 一对多：同条件不同种子产生不同波形</text>
+    <text x="72" y="266" font-size="21" fill="#44403C">· 信息瓶颈：15625 维压缩至 512 维，波形细节不可恢复</text>
+    <text x="72" y="308" font-size="21" fill="#44403C">· 评价目标是语义级重建，而非波形还原</text>
+  </g>
+  <g id="pipe" data-pptx-bounds="700 190 508 360">
+    <rect x="700" y="190" width="508" height="360" rx="10" fill="#F3F0EA"/>
+    <rect x="740" y="218" width="300" height="58" rx="8" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="890" y="255" font-size="18" fill="#1C1917" font-family="Microsoft YaHei" text-anchor="middle">岭回归</text>
+    <line x1="890" y1="276" x2="890" y2="240" stroke="#B45309" stroke-width="2" marker-end="url(#f3)"/>
+    <rect x="740" y="300" width="300" height="58" rx="8" fill="#FFFFFF" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="890" y="337" font-size="18" fill="#1C1917" font-family="Microsoft YaHei" text-anchor="middle">条件向量</text>
+    <line x1="890" y1="358" x2="890" y2="322" stroke="#B45309" stroke-width="2" marker-end="url(#f3)"/>
+    <rect x="740" y="382" width="300" height="58" rx="8" fill="#B45309" stroke="#E2DCD3" stroke-width="1"/>
+    <text x="890" y="419" font-size="18" fill="#FFFFFF" font-family="Microsoft YaHei" text-anchor="middle">AudioLDM 生成</text>
+    <path d="M760 500L790 476L820 520L850 470L880 518L910 480L940 514L970 474L1000 520L1030 486L1060 510" fill="none" stroke="#B45309" stroke-width="2"/>
+  </g>
+  <defs><marker id="f3" orient="auto" markerWidth="9" markerHeight="7" refX="8" refY="3.5"><polygon points="0,0 9,3.5 0,7" fill="#B45309"/></marker></defs>
+  <g id="footer" data-pptx-bounds="72 664 1136 26">
+    <text x="72" y="684" font-size="12" fill="#78716C" font-family="Consolas">EEG-to-Music · Qing et al. 2026 · arXiv:2606.04040</text>
+    <text x="1208" y="684" font-size="12" fill="#78716C" text-anchor="end" font-family="Consolas">06</text>
+  </g>
+</svg>
