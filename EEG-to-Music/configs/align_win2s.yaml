@@ -1,0 +1,33 @@
+group_name: "eeg_music_align_win2s"
+data_path: "C:/EEG_To_Music/data/NMED"
+working_dir: "C:/EEG_To_Music/eeg_music_work"
+pretrain_model_path: "C:/EEG_To_Music/eeg_music_work/results/eeg_music_pretrain_full/22-07-2026-16-24-20/pretrained"
+
+eeg_window_size: 250            # L2a: 1秒→2秒（5 个时间 token，控制变量，唯一改动）
+eeg_window_stride: 250
+pooling_type: "mean"
+
+learning_rate: 1.2e-4
+lr_scheduler: "cosine"
+lr_warmup_steps: 4000
+max_train_steps: 15000
+save_every_steps: 1000
+max_grad_norm: 1.0
+
+crop_scale: [0.4, 1.0]
+noise_level: 0.05
+channel_dropout: 0.2
+
+batch_size: 32                  # 窗口250 序列更长（5 token），降 per-device batch 防 OOM
+val_batch_size: 16
+validation_steps: 1000
+
+seed: 622
+cache_dir: "C:/EEG_To_Music/eeg_music_work/cache"
+gradient_accumulation_steps: 4   # effective batch = 32*4 = 128
+mixed_precision: "bf16"
+resume_from_checkpoint: null
+
+use_linear_model: true
+use_labram_model: false
+data_split_type: "default"

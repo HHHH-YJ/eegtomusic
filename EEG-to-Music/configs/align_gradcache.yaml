@@ -1,0 +1,13 @@
+group_name: "eeg_music_align_gradcache"
+data_path: "C:/EEG_To_Music/data/NMED"
+working_dir: "C:/EEG_To_Music/eeg_music_work"
+
+pretrain_model_path: "C:/EEG_To_Music/eeg_music_work/results/eeg_music_pretrain_full/22-07-2026-16-24-20/pretrained"
+
+learning_rate: 1.2e-4
+max_train_steps: 30000
+
+batch_size: 500          # GradCache 模拟 batch 500（论文值）
+chunk: 64                # micro-batch chunk（3090 显存安全）
+
+seed: 622

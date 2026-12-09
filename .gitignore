@@ -18,3 +18,9 @@ __pycache__/
 # 生成中间物
 projects/
 *.html
+
+# 第三方克隆（非本项目产物）
+AudioLDM/
+Concept2Brain/
+EEG-to-Music/.git/
+EEG-to-Music/.git_hold/
