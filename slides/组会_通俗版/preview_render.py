@@ -9,8 +9,9 @@ from pptx.util import Emu
 from PIL import Image, ImageDraw, ImageFont
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 
-FONT_R = os.path.expanduser("~/.fonts/NotoSansSC-Regular.otf")
-FONT_B = os.path.expanduser("~/.fonts/NotoSansCJKtc-Bold.otf")
+_HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_R = os.path.join(_HERE, "assets", "NotoSansSC-Regular.otf")
+FONT_B = FONT_R  # 只有 Regular 时用描边模拟粗体，避免中文变方块
 EMU_IN = 914400
 SCALE = 110  # px per inch
 
@@ -24,7 +25,7 @@ def font(size_pt, bold=False):
     try:
         f = ImageFont.truetype(p, px)
     except Exception:
-        f = ImageFont.load_default()
+        f = ImageFont.truetype(FONT_R, px) if os.path.exists(FONT_R) else ImageFont.load_default()
     _font_cache[key] = f
     return f
 
@@ -200,7 +201,13 @@ def render(pptx_path, outdir):
                         tx = x + (w - tw) // 2
                     elif "RIGHT" in align:
                         tx = x + w - tw
-                    d.text((tx, cy + (lh - th) // 2 - 1), ln, font=f, fill=col)
+                    _y = cy + (lh - th) // 2 - 1
+                    if bold and FONT_B == FONT_R:
+                        for dx in (-1, 0, 1):
+                            d.text((tx + dx, _y), ln, font=f, fill=col)
+                        d.text((tx, _y - 1), ln, font=f, fill=col)
+                    else:
+                        d.text((tx, _y), ln, font=f, fill=col)
                     cy += lh
         p = os.path.join(outdir, f"slide_{idx:02d}.png")
         img.save(p)

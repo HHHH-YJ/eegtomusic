@@ -142,7 +142,7 @@ def picture(s, name, x, y, w=None, h=None):
 def head(s, eyebrow, title, num=None, accent=AMBER, tsize=29):
     """统一页眉"""
     txt_top = 0.42
-    tb(s, 0.78, txt_top, 8.6, 0.3, eyebrow, size=11.5, color=accent, bold=True)
+    tb(s, 0.78, txt_top, 8.6, 0.32, eyebrow, size=13, color=accent, bold=True)
     tb(s, 0.78, txt_top + 0.34, 10.9, 0.7, title, size=tsize, color=INK, bold=True, line_spacing=1.15)
     # 细分割线
     ln = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.78), Inches(1.42), Inches(11.78), Pt(1.1))
@@ -153,8 +153,8 @@ def head(s, eyebrow, title, num=None, accent=AMBER, tsize=29):
         tb(s, 12.0, txt_top + 0.02, 0.7, 0.34, f"{num:02d}", size=13, color=RGBColor(0xC5, 0xBE, 0xB6),
            bold=True, align=PP_ALIGN.RIGHT, font=FONT_EN)
     # 页脚
-    tb(s, 0.78, 7.02, 8.0, 0.26, "EEG-to-Music 复现与边界分析 · 组会汇报", size=9, color=RGBColor(0xA8, 0xA2, 0x9E))
-    tb(s, 11.0, 7.02, 1.55, 0.26, "2026.12", size=9, color=RGBColor(0xA8, 0xA2, 0x9E), align=PP_ALIGN.RIGHT)
+    tb(s, 0.78, 7.02, 8.0, 0.26, "EEG-to-Music 复现与边界分析 · 组会汇报", size=13, color=RGBColor(0xA8, 0xA2, 0x9E))
+    tb(s, 11.0, 7.02, 1.55, 0.26, "2026.12", size=13, color=RGBColor(0xA8, 0xA2, 0x9E), align=PP_ALIGN.RIGHT)
 
 
 def section(s, num, title, sub, accent=AMBER):
@@ -172,7 +172,7 @@ def notes(s, text):
 
 
 def table(s, x, y, w, h, rows, col_w=None, head_fill=AMBER, head_color=WHITE,
-          font_size=12, row_h=None, zebra=True, first_col_bold=False):
+          font_size=12.5, row_h=None, zebra=True, first_col_bold=False):
     nrow, ncol = len(rows), len(rows[0])
     shape = s.shapes.add_table(nrow, ncol, Inches(x), Inches(y), Inches(w), Inches(h))
     tbl = shape.table
@@ -226,15 +226,17 @@ for i in range(64):
     b.line.fill.background(); b.shadow.inherit = False
 
 tb(s, 0.95, 2.02, 7.4, 0.34, "组会报告  ·  EEG-to-Music", size=13, color=RGBColor(0xFB, 0xBF, 0x24), bold=True)
-tb(s, 0.95, 2.42, 8.2, 1.55,
-   "把脑电波\n“翻译”成音乐", size=50, color=RGBColor(0xFA, 0xF9, 0xF7), bold=True, line_spacing=1.15)
-bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.98), Inches(4.34), Inches(1.15), Pt(4))
+tb(s, 0.95, 2.36, 9.2, 0.92,
+   "把脑电波", size=46, color=RGBColor(0xFA, 0xF9, 0xF7), bold=True, line_spacing=1.0)
+tb(s, 0.95, 3.34, 9.2, 0.92,
+   "翻译成音乐", size=46, color=RGBColor(0xFA, 0xF9, 0xF7), bold=True, line_spacing=1.0)
+bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.98), Inches(4.42), Inches(1.15), Pt(4))
 bar.fill.solid(); bar.fill.fore_color.rgb = RGBColor(0xFB, 0xBF, 0x24)
 bar.line.fill.background(); bar.shadow.inherit = False
-tb(s, 0.95, 4.62, 7.6, 0.9,
+tb(s, 0.95, 4.70, 7.6, 0.9,
    "一次论文复现，和一个“为什么没追上”的回答", size=18, color=RGBColor(0xD6, 0xD3, 0xD1), line_spacing=1.5)
 tb(s, 0.95, 6.25, 8.0, 0.34, "2026 年 12 月  ·  组会分享  ·  面向非本方向同学",
-   size=11, color=RGBColor(0x78, 0x71, 0x6C))
+   size=13, color=RGBColor(0x78, 0x71, 0x6C))
 notes(s, """
 各位好，今天讲的内容是：怎么把人的脑电波翻译成音乐。
 
@@ -268,7 +270,7 @@ for no, t, d, c, cl in items:
     rect(s, 0.78, y, 0.115, 1.28, fill=c)
     tb(s, 1.22, y + 0.24, 0.8, 0.4, no, size=20, color=c, bold=True, font=FONT_EN)
     tb(s, 2.05, y + 0.20, 4.4, 0.42, t, size=19, color=INK, bold=True)
-    tb(s, 2.05, y + 0.68, 6.6, 0.42, d, size=12.5, color=MUTE)
+    tb(s, 2.05, y + 0.68, 6.6, 0.42, d, size=13, color=MUTE)
     y += 1.46
 
 rect(s, 0.78, 6.16, 11.78, 0.60, fill=PAPER, line=None, radius=0.08)
@@ -299,7 +301,7 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "从哪里开始  ·  脑电", "脑电：给大脑做一次“录音”", num=4, accent=AMBER)
-picture(s, "01_eeg_cap.png", 0.55, 1.62, w=8.35)
+picture(s, "01_eeg_cap.png", 0.55, 1.70, w=8.45)
 # 右侧解释卡
 cards = [
     ("125 个电极", "贴在头皮上，像 125 个麦克风\n同时监听大脑的不同位置"),
@@ -309,13 +311,13 @@ cards = [
 y = 1.72
 for t, d in cards:
     tb(s, 9.28, y, 3.4, 0.34, t, size=15.5, color=AMBER, bold=True)
-    tb(s, 9.28, y + 0.40, 3.45, 0.72, d, size=11.2, color=INK2, line_spacing=1.55)
+    tb(s, 9.28, y + 0.40, 3.45, 0.80, d, size=13, color=INK2, line_spacing=1.45)
     y += 1.42
 
 rect(s, 0.78, 6.30, 11.78, 0.55, fill=AMBER_L, line=None, radius=0.08)
 tb(s, 1.02, 6.42, 11.3, 0.3,
    "类比：不是给大脑拍视频，而是同时收到 125 个“收音机频道”的信号，再拼成一张表。",
-   size=11.8, color=AMBER, bold=True)
+   size=13, color=AMBER, bold=True)
 notes(s, """
 先认识脑电。
 
@@ -334,18 +336,18 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "从哪里开始  ·  任务", "任务：只看脑电，把音乐“猜”回来", num=5, accent=AMBER)
-picture(s, "02_task.png", 0.55, 1.75, w=8.6)
+picture(s, "02_task.png", 0.45, 1.78, w=8.85)
 
 tb(s, 9.35, 1.80, 3.4, 0.34, "为什么这件事值得做", size=14, color=TEAL, bold=True)
 tb(s, 9.35, 2.20, 3.45, 2.6,
    "如果只凭脑电就能把音乐还原出来，说明大脑里确实“存着”这些信息。\n\n这是一个反向验证：知道了大脑编码了什么，才有可能进一步谈解码。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
 rect(s, 0.78, 5.62, 11.78, 1.22, fill=PAPER, line=None, radius=0.10)
-tb(s, 1.05, 5.76, 11.2, 0.32, "数据从哪来", size=11.5, color=AMBER, bold=True)
+tb(s, 1.05, 5.76, 11.2, 0.32, "数据从哪来", size=13, color=AMBER, bold=True)
 tb(s, 1.05, 6.08, 11.3, 0.66,
    "公开数据集 NMED：让人戴电极听完整首歌，同步记录脑电和音乐。T 子集 10 首歌 / 20 人，H 子集 4 首歌 / 48 人。\n训练集和测试集按 95 : 5 随机划分，随机种子固定，保证可复现。",
-   size=11.2, color=INK2, line_spacing=1.5)
+   size=13, color=INK2, line_spacing=1.5)
 notes(s, """
 这一页把输入输出讲清楚。
 
@@ -376,17 +378,17 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "方法  ·  全貌", "三步走：先学语言，再做翻译，最后开口说", num=7, accent=TEAL)
-picture(s, "03_pipeline.png", 0.55, 1.60, w=8.5)
+picture(s, "03_pipeline.png", 0.48, 1.68, w=8.75)
 
 tb(s, 9.35, 1.72, 3.45, 0.34, "为什么要拆成三步", size=14, color=TEAL, bold=True)
 tb(s, 9.35, 2.12, 3.45, 2.9,
    "脑电信噪比低、数据又少。\n\n一步到位训练一个“脑电直接到音乐”的大模型，数据根本不够。\n\n拆成三步，每步只解决一个明确的小问题，还能复用成熟方法。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
 rect(s, 0.78, 6.12, 11.78, 0.72, fill=TEAL_L, line=None, radius=0.08)
 tb(s, 1.02, 6.22, 11.3, 0.5,
    "三个阶段吃的“训练信号”不一样：① 完全不用标签；② 靠成对关系；③ 靠回归拟合。—— 这个差别后面会用到。",
-   size=11.6, color=TEAL, bold=True, line_spacing=1.4)
+   size=13, color=TEAL, bold=True, line_spacing=1.4)
 notes(s, """
 整个方法拆成三步，我用学外语来类比：
 
@@ -405,29 +407,29 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "方法  ·  第一步", "预训练：学生做题，老师给参考答案", num=8, accent=AMBER)
-picture(s, "04_teacher_student.png", 0.55, 1.60, w=8.6)
+picture(s, "04_teacher_student.png", 0.55, 1.74, w=8.60)
 
 tb(s, 9.42, 1.72, 3.4, 0.34, "为什么需要这一步", size=14, color=AMBER, bold=True)
 tb(s, 9.42, 2.12, 3.4, 1.5,
    "脑电噪声很大，直接学“脑电配音乐”太难，模型学不动。先让它单纯地看大量脑电，学会提特征。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
-rect(s, 9.30, 3.72, 3.5, 1.30, fill=ROSE_L, line=None, radius=0.08)
-tb(s, 9.50, 3.84, 3.15, 0.3, "关键词：表征坍缩", size=10.8, color=ROSE, bold=True)
-tb(s, 9.50, 4.14, 3.15, 0.78,
+rect(s, 9.30, 3.72, 3.5, 1.60, fill=ROSE_L, line=None, radius=0.08)
+tb(s, 9.50, 3.84, 3.15, 0.3, "关键词：表征坍缩", size=13, color=ROSE, bold=True)
+tb(s, 9.50, 4.14, 3.15, 1.04,
    "如果老师和学生都能随便改，两边会“合谋”：输出什么都一样，看着学会了，其实什么也没学到。",
-   size=10.2, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 
 rect(s, 9.30, 5.18, 3.5, 1.05, fill=PAPER, line=None, radius=0.08)
-tb(s, 9.50, 5.28, 3.15, 0.3, "本项目的实测", size=10.8, color=AMBER, bold=True)
+tb(s, 9.50, 5.28, 3.15, 0.3, "本项目的实测", size=13, color=AMBER, bold=True)
 tb(s, 9.50, 5.58, 3.15, 0.55,
    "预训练损失 6.37 → 0.13，学生把老师学得很透。",
-   size=10.2, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 
 rect(s, 0.78, 6.45, 11.9, 0.42, fill=None, line=None)
 tb(s, 0.78, 6.45, 11.9, 0.34,
    "论文的看家设计：卷积只在时间方向滑动，不跨电极 —— 让 125 个电极各自独立编码，直到后面的注意力层才“开会交流”。",
-   size=10.8, color=MUTE)
+   size=13, color=MUTE)
 notes(s, """
 第一步，预训练。核心一句话：没有老师教，就让模型自己给自己出题。
 
@@ -454,23 +456,23 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "方法  ·  第二步", "对齐：把脑电和音乐放进同一张“地图”", num=9, accent=TEAL)
-picture(s, "05_matrix.png", 0.55, 1.60, w=8.6)
+picture(s, "05_matrix.png", 0.55, 1.56, w=8.45)
 
 tb(s, 9.42, 1.72, 3.4, 0.34, "打个比方", size=14, color=TEAL, bold=True)
 tb(s, 9.42, 2.12, 3.4, 1.3,
    "小朋友玩闪卡：图片配单词。练熟了以后，只给图片，他也能从一堆卡片里挑出对应的词。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
 tb(s, 9.42, 3.55, 3.4, 0.34, "本质是选择题", size=14, color=TEAL, bold=True)
 tb(s, 9.42, 3.95, 3.4, 1.05,
    "batch 有 50 条，就是“50 选 1”。\n干扰项越多，题目越难，模型学到的区分越细。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
 rect(s, 9.30, 5.20, 3.5, 1.10, fill=AMBER_L, line=None, radius=0.08)
-tb(s, 9.50, 5.30, 3.15, 0.3, "埋一个伏笔", size=10.8, color=AMBER, bold=True)
+tb(s, 9.50, 5.30, 3.15, 0.3, "埋一个伏笔", size=13, color=AMBER, bold=True)
 tb(s, 9.50, 5.60, 3.15, 0.6,
    "后面我会怀疑“batch 太小”，就是从这句“干扰项越多题目越难”来的。",
-   size=10.2, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 notes(s, """
 第二步，对齐。这一步是整个方法的核心。
 
@@ -494,24 +496,24 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "方法  ·  第三步", "生成：从一团噪声里“显影”出音乐", num=10, accent=PURPLE)
-picture(s, "06_diffusion.png", 0.55, 1.58, w=8.6)
+picture(s, "06_diffusion.png", 0.52, 2.02, w=8.80)
 
 tb(s, 9.42, 1.72, 3.4, 0.34, "怎么把脑电接进来", size=14, color=PURPLE, bold=True)
 tb(s, 9.42, 2.12, 3.4, 1.35,
    "用一个最简单的线性映射（岭回归），把脑电指纹翻译成生成器能读懂的条件向量。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
 rect(s, 9.30, 3.62, 3.5, 1.45, fill=PURPLE_L, line=None, radius=0.08)
-tb(s, 9.50, 3.72, 3.15, 0.3, "为什么用最“土”的岭回归", size=10.8, color=PURPLE, bold=True)
+tb(s, 9.50, 3.72, 3.15, 0.3, "为什么用最“土”的岭回归", size=13, color=PURPLE, bold=True)
 tb(s, 9.50, 4.02, 3.15, 0.95,
    "数据少，复杂模型容易过拟合；对齐阶段已经把硬活干完，最后一步只需要一个稳定的线性微调。",
-   size=10.2, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 
-rect(s, 9.30, 5.22, 3.5, 1.08, fill=ROSE_L, line=None, radius=0.08)
-tb(s, 9.50, 5.32, 3.15, 0.3, "必须澄清的误解", size=10.8, color=ROSE, bold=True)
-tb(s, 9.50, 5.62, 3.15, 0.6,
+rect(s, 9.30, 5.18, 3.5, 1.40, fill=ROSE_L, line=None, radius=0.08)
+tb(s, 9.50, 5.32, 3.15, 0.3, "必须澄清的误解", size=13, color=ROSE, bold=True)
+tb(s, 9.50, 5.52, 3.15, 0.95,
    "这不是把原曲解码出来，而是照着条件重新画一遍。同一段脑电跑两次，结果都不一样。",
-   size=10.2, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 notes(s, """
 第三步，生成。这一步最容易被误解，我要专门说清楚。
 
@@ -534,25 +536,25 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "怎么算“做得好”", "四项指标：两个考“像不像”，两个考“找不找得到”", num=11, accent=AMBER, tsize=27)
-picture(s, "07_metrics.png", 0.55, 1.62, w=8.75)
+picture(s, "07_metrics.png", 0.42, 1.62, w=9.10)
 
-tb(s, 9.55, 1.72, 3.3, 0.34, "两类指标", size=13.5, color=AMBER, bold=True)
+tb(s, 9.78, 1.72, 3.1, 0.34, "两类指标", size=13.5, color=AMBER, bold=True)
 rows = [
     ("生成像不像", "CLAP 分数、曲风分类\n看生成音频的语义/风格", PURPLE),
     ("检索认不认得出", "50 选 1、14 选 1\n看脑电能否找出对应音乐", TEAL),
 ]
 y = 2.14
 for t, d, c in rows:
-    rect(s, 9.42, y, 3.35, 1.28, fill=WHITE, line=c, lw=1.0, radius=0.08)
-    tb(s, 9.60, y + 0.12, 3.0, 0.28, t, size=11.5, color=c, bold=True)
-    tb(s, 9.60, y + 0.44, 3.0, 0.72, d, size=10.2, color=INK2, line_spacing=1.45)
-    y += 1.44
+    rect(s, 9.42, y, 3.35, 1.40, fill=WHITE, line=c, lw=1.0, radius=0.08)
+    tb(s, 9.60, y + 0.10, 3.0, 0.30, t, size=13, color=c, bold=True)
+    tb(s, 9.60, y + 0.44, 3.0, 0.88, d, size=12.5, color=INK2, line_spacing=1.35)
+    y += 1.46
 
-rect(s, 9.42, 5.02, 3.35, 1.28, fill=PAPER, line=None, radius=0.08)
-tb(s, 9.60, 5.14, 3.0, 0.28, "为什么要“50 选 1”这种考法", size=11, color=AMBER, bold=True)
-tb(s, 9.60, 5.46, 3.0, 0.72,
+rect(s, 9.42, 5.02, 3.35, 1.42, fill=PAPER, line=None, radius=0.08)
+tb(s, 9.60, 5.12, 3.0, 0.30, "为什么要“50 选 1”这种考法", size=13, color=AMBER, bold=True)
+tb(s, 9.60, 5.46, 3.0, 0.92,
    "直接比波形没意义（生成本就不追求波形一致），用检索能公平地考“语义对不对得上”。",
-   size=10, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 notes(s, """
 这一页把四个指标逐个说清楚，后面要反复用。
 
@@ -579,25 +581,25 @@ table(s, 0.78, 1.72, 7.55, 2.85, [
     ["14 选 1 识别（认歌）", "86.2%", "69.2%", "超越"],
     ["10 选 1 曲风", "20.0%", "20.3%", "持平"],
     ["50 选 1 识别（精确到秒）", "36.5%", "48.7%", "落后 12.2 pp"],
-], col_w=[3.0, 1.25, 1.25, 1.5], font_size=11.8, row_h=[0.5, 0.55, 0.55, 0.55, 0.55])
+], col_w=[3.0, 1.25, 1.25, 1.5], font_size=12.2, row_h=[0.5, 0.55, 0.55, 0.55, 0.55])
 
-rect(s, 0.78, 4.72, 7.55, 1.35, fill=AMBER_L, line=None, radius=0.08)
-tb(s, 1.02, 4.84, 7.1, 0.3, "唯一的一处妥协，主动交代", size=11.5, color=AMBER, bold=True)
-tb(s, 1.02, 5.16, 7.1, 0.8,
+rect(s, 0.78, 4.66, 7.55, 1.62, fill=AMBER_L, line=None, radius=0.08)
+tb(s, 1.02, 4.84, 7.1, 0.3, "唯一的一处妥协，主动交代", size=13, color=AMBER, bold=True)
+tb(s, 1.02, 5.10, 7.1, 1.06,
    "原文对齐阶段 batch 用 500，本机 RTX 3090 只有 24G 显存，跑 500 直接爆显存，只能降到 128。\n这是整个复现里唯一的妥协，也是我后来所有排查的起点。",
-   size=10.8, color=INK2, line_spacing=1.5)
+   size=13, color=INK2, line_spacing=1.5)
 
-tb(s, 8.62, 1.75, 4.3, 0.34, "当时的推理（很自然，但后来被推翻了）", size=12.5, color=ROSE, bold=True)
+tb(s, 8.62, 1.75, 4.3, 0.34, "当时的推理（很自然，但后来被推翻了）", size=13, color=ROSE, bold=True)
 tb(s, 8.62, 2.15, 4.2, 1.4,
    "“对比学习靠干扰项学区分。原文 500 个干扰项，我只有 128 个，所以学得不够细。”",
-   size=11.2, color=INK2, line_spacing=1.6, italic=True)
+   size=13, color=INK2, line_spacing=1.6, italic=True)
 arw = s.shapes.add_shape(MSO_SHAPE.DOWN_ARROW, Inches(9.35), Inches(3.48), Inches(0.30), Inches(0.36))
 arw.fill.solid(); arw.fill.fore_color.rgb = RGBColor(0xD6, 0xD3, 0xD1)
 arw.line.fill.background(); arw.shadow.inherit = False
-tb(s, 8.62, 4.02, 4.2, 0.34, "于是接下来的问题是：", size=11, color=MUTE, bold=True)
+tb(s, 8.62, 4.02, 4.2, 0.34, "于是接下来的问题是：", size=13, color=MUTE, bold=True)
 tb(s, 8.62, 4.40, 4.2, 1.6,
    "到底是训练配置不够，还是这一项本身就更难？\n\n这两件事必须分清楚，否则调参调到最后，也不知道自己在调什么。",
-   size=11.2, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 notes(s, """
 这一页是成绩单。
 
@@ -632,24 +634,24 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "转折点", "把“50 选 1”拆成两题，差距一下就出来了", num=14, accent=ROSE)
-picture(s, "08_decouple.png", 0.55, 1.58, w=8.8)
+picture(s, "08_decouple.png", 0.55, 1.66, w=8.80)
 
 tb(s, 9.5, 1.70, 3.3, 0.34, "这说明什么", size=13.5, color=ROSE, bold=True)
 tb(s, 9.5, 2.10, 3.32, 2.2,
    "模型早就能认出“是哪首歌”了。\n\n真正卡住的是：这是歌里的第几秒。\n\n问题的性质一下子就变了 —— 不再是“模型能力不够”，而是“信号里到底有没有这个信息”。",
-   size=11, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
-rect(s, 9.38, 4.48, 3.5, 0.95, fill=TEAL_L, line=None, radius=0.08)
-tb(s, 9.56, 4.58, 3.15, 0.28, "排序上看也很一致", size=10.5, color=TEAL, bold=True)
-tb(s, 9.56, 4.86, 3.15, 0.5,
-   "正确答案的 top-5 命中 91.3%，top-10 命中 97.4%：几乎总在前几名，只是不一定是第一名。",
-   size=9.6, color=INK2, line_spacing=1.4)
+rect(s, 9.38, 4.34, 3.5, 1.22, fill=TEAL_L, line=None, radius=0.08)
+tb(s, 9.56, 4.44, 3.15, 0.28, "排序上看也很一致", size=13, color=TEAL, bold=True)
+tb(s, 9.56, 4.76, 3.15, 0.72,
+   "top-5 命中 91.3%、top-10 命中 97.4%：几乎总在前几名，只是不一定是第一。",
+   size=13, color=INK2, line_spacing=1.4)
 
-rect(s, 9.38, 5.56, 3.5, 0.95, fill=ROSE_L, line=None, radius=0.08)
-tb(s, 9.56, 5.66, 3.15, 0.28, "还有个更直接的数字", size=10.5, color=ROSE, bold=True)
-tb(s, 9.56, 5.94, 3.15, 0.5,
-   "63.6% 的样本里，正确配对的相似度反而低于同歌的其他片段。",
-   size=9.6, color=INK2, line_spacing=1.4)
+rect(s, 9.38, 5.62, 3.5, 1.20, fill=ROSE_L, line=None, radius=0.08)
+tb(s, 9.56, 5.70, 3.15, 0.28, "还有个更直接的数字", size=13, color=ROSE, bold=True)
+tb(s, 9.56, 6.00, 3.15, 0.76,
+   "63.6% 的样本里，正确配对反而比同歌的其他片段更不像。",
+   size=13, color=INK2, line_spacing=1.4)
 notes(s, """
 这一页是整个报告的转折点。
 
@@ -676,24 +678,24 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "换一种说法", "认得出是谁，认不出是哪一张", num=15, accent=ROSE)
-picture(s, "11_analogy.png", 0.55, 1.58, w=9.0)
+picture(s, "11_analogy.png", 0.42, 1.98, w=9.05)
 
-tb(s, 9.75, 1.75, 3.1, 0.34, "为什么“认第几秒”这么难", size=12.5, color=ROSE, bold=True)
+tb(s, 9.75, 1.75, 3.1, 0.34, "为什么“认第几秒”这么难", size=13, color=ROSE, bold=True)
 tb(s, 9.75, 2.15, 3.12, 2.0,
    "“是哪首歌”考的是风格、节奏、音色 —— 1 秒里信息充足。\n\n“是第几秒”考的是细粒度的时间锚定 —— 1 秒脑电里这点信息本就稀薄。",
-   size=10.8, color=INK2, line_spacing=1.6)
+   size=13, color=INK2, line_spacing=1.6)
 
-rect(s, 9.65, 4.30, 3.4, 1.05, fill=PAPER, line=None, radius=0.08)
-tb(s, 9.83, 4.40, 3.05, 0.28, "分布上的表现", size=10.5, color=AMBER, bold=True)
-tb(s, 9.83, 4.68, 3.05, 0.6,
-   "同一首歌相邻 1 秒的脑电片段，在模型眼里相似度非常高，高到足以盖过正确配对。",
-   size=9.6, color=INK2, line_spacing=1.45)
+rect(s, 9.65, 4.12, 3.4, 1.38, fill=PAPER, line=None, radius=0.08)
+tb(s, 9.83, 4.22, 3.05, 0.28, "分布上的表现", size=13, color=AMBER, bold=True)
+tb(s, 9.83, 4.54, 3.05, 0.90,
+   "同一首歌相邻 1 秒的片段，在模型眼里相似度极高，盖过了正确配对。",
+   size=13, color=INK2, line_spacing=1.45)
 
-rect(s, 9.65, 5.47, 3.4, 1.0, fill=ROSE_L, line=None, radius=0.08)
-tb(s, 9.83, 5.57, 3.05, 0.28, "所以真正的问法是", size=10.5, color=ROSE, bold=True)
-tb(s, 9.83, 5.85, 3.05, 0.55,
+rect(s, 9.65, 5.58, 3.4, 1.26, fill=ROSE_L, line=None, radius=0.08)
+tb(s, 9.83, 5.66, 3.05, 0.28, "所以真正的问法是", size=13, color=ROSE, bold=True)
+tb(s, 9.83, 5.98, 3.05, 0.80,
    "不是“怎么把模型调强”，而是“1 秒脑电里到底有没有这个信息”。",
-   size=9.6, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 notes(s, """
 换一种更直白的说法，帮助大家记住这个区分。
 
@@ -725,16 +727,16 @@ ev = [
 x = 0.78
 for tag, t, d, c in ev:
     rect(s, x, 1.72, 3.82, 2.45, fill=WHITE, line=c, lw=1.2, radius=0.10)
-    tb(s, x + 0.28, 1.90, 3.2, 0.28, tag, size=10.5, color=c, bold=True)
+    tb(s, x + 0.28, 1.90, 3.2, 0.30, tag, size=12, color=c, bold=True)
     tb(s, x + 0.28, 2.22, 3.3, 0.75, t, size=14.5, color=INK, bold=True, line_spacing=1.3)
-    tb(s, x + 0.28, 3.05, 3.3, 0.95, d, size=10.5, color=INK2, line_spacing=1.55)
+    tb(s, x + 0.28, 3.00, 3.3, 1.02, d, size=12.5, color=INK2, line_spacing=1.55)
     x += 4.0
 
 rect(s, 0.78, 4.42, 11.78, 1.32, fill=PAPER, line=None, radius=0.10)
-tb(s, 1.05, 4.54, 2.6, 0.3, "GradCache 那次实验的细节", size=11, color=AMBER, bold=True)
+tb(s, 1.05, 4.54, 2.6, 0.3, "GradCache 那次实验的细节", size=13, color=AMBER, bold=True)
 tb(s, 1.05, 4.86, 11.3, 0.78,
    "训练集准确率 99%，测试集 16%，两者差 0.83 —— 这是典型的过拟合：模型把训练集背下来了，一到新数据就崩。\n所以 batch 更大反而更差，不是因为容量不够，而是因为模型记东西记过头了。连“认歌”都从 94.5% 掉到 55%。",
-   size=10.8, color=INK2, line_spacing=1.5)
+   size=13, color=INK2, line_spacing=1.5)
 
 tb(s, 0.78, 6.06, 11.8, 0.6, "→ 负样本量这个方向，可以排除。", size=17, color=ROSE, bold=True)
 notes(s, """
@@ -762,21 +764,21 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "诊断", "换个角度看：正确配对常常输给“同歌的邻居”", num=17, accent=ROSE)
-picture(s, "09_simgap.png", 0.42, 1.78, w=9.45)
+picture(s, "09_simgap.png", 0.30, 2.18, w=9.35)
 
-tb(s, 9.85, 1.72, 3.05, 0.34, "怎么读这张图", size=12.5, color=ROSE, bold=True)
+tb(s, 9.85, 1.72, 3.05, 0.34, "怎么读这张图", size=13, color=ROSE, bold=True)
 tb(s, 9.85, 2.12, 3.02, 2.3,
    "横轴 = 正确配对的相似度 减去 最强“同歌干扰”的相似度。\n\n竖线右边代表“正确配对赢了”，左边代表“输给了同歌的邻居”。\n\n六成以上的样本落在左边。",
-   size=10.5, color=INK2, line_spacing=1.55)
+   size=13, color=INK2, line_spacing=1.55)
 
-rect(s, 9.75, 4.55, 3.15, 1.22, fill=PAPER, line=None, radius=0.08)
-tb(s, 9.92, 4.66, 2.85, 0.28, "这不是“差一点”", size=10.5, color=AMBER, bold=True)
-tb(s, 9.92, 4.94, 2.85, 0.74,
+rect(s, 9.75, 4.42, 3.15, 1.52, fill=PAPER, line=None, radius=0.08)
+tb(s, 9.92, 4.52, 2.85, 0.28, "这不是“差一点”", size=13, color=AMBER, bold=True)
+tb(s, 9.92, 4.86, 2.85, 0.98,
    "正确答案排第 2、第 3 很常见；关键是第一名经常是同歌的另一个片段。",
-   size=9.6, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 
 tb(s, 9.85, 5.98, 3.05, 0.55,
-   "→ 模型学的不是“秒”，而是“歌”。", size=11.5, color=ROSE, bold=True)
+   "→ 模型学的不是“秒”，而是“歌”。", size=13, color=ROSE, bold=True)
 notes(s, """
 这一页是另一个角度：不看准确率，看相似度的分布。
 
@@ -800,31 +802,31 @@ head(s, "排查", "排除了 batch，还剩哪些嫌疑人？", num=18, accent=A
 tb(s, 0.78, 1.66, 7.3, 0.4, "方法是控制变量：每次只改一个东西，其他全部冻结", size=14, color=INK, bold=True)
 tb(s, 0.78, 2.12, 7.3, 0.9,
    "就像修车：怀疑轮胎、发动机、油品，一次只换一个，才能知道到底是谁的问题。每组训练都跑同样的数据、同样的评估脚本。",
-   size=11, color=INK2, line_spacing=1.55)
+   size=13, color=INK2, line_spacing=1.55)
 
 table(s, 0.78, 3.14, 7.35, 2.55, [
     ["消融点", "改什么", "想验证的猜想"],
     ["聚合方式", "求平均 → 取最大", "是不是求平均把信息压没了"],
     ["窗口长度", "1 秒 → 2 秒", "是不是上下文不够"],
     ["切片大小", "patch 50 → 25", "是不是时间分辨率太粗"],
-], col_w=[1.35, 2.0, 3.3], font_size=11.2, row_h=[0.52, 0.62, 0.62, 0.62])
+], col_w=[1.35, 2.0, 3.3], font_size=12, row_h=[0.52, 0.62, 0.62, 0.62])
 
 tb(s, 0.78, 6.02, 7.35, 0.55,
    "判定标准：提升超过 3 个百分点才算有效，低于算持平。这一步不是为了找更好的配置，而是逐一排除可能性。",
-   size=10.5, color=MUTE, line_spacing=1.45)
+   size=13, color=MUTE, line_spacing=1.45)
 
 bx, by = 8.52, 1.66
 rect(s, bx, by, 4.05, 2.28, fill=PAPER, line=None, radius=0.10)
-tb(s, bx + 0.26, by + 0.16, 3.55, 0.32, "patch25：设计得最干净的一组", size=12, color=AMBER, bold=True)
-tb(s, bx + 0.26, by + 0.54, 3.55, 1.6,
-   "把时间碎片从 2 个增加到 5 个，而可用样本数保持不变（66131 条）。\n\n这样就把“时间分辨率”和“数据量”两个因素彻底分开了。",
-   size=10.3, color=INK2, line_spacing=1.5)
+tb(s, bx + 0.26, by + 0.14, 3.55, 0.34, "patch25：设计得最干净的一组", size=13, color=AMBER, bold=True)
+tb(s, bx + 0.26, by + 0.54, 3.55, 1.62,
+   "把时间碎片从 2 个增加到 5 个，可用样本数保持不变（66131 条）。\n\n这样就把“时间分辨率”和“数据量”彻底分开了。",
+   size=12.5, color=INK2, line_spacing=1.45)
 
 rect(s, bx, by + 2.48, 4.05, 1.75, fill=ROSE_L, line=None, radius=0.10)
-tb(s, bx + 0.26, by + 2.62, 3.55, 0.32, "为什么不能直接拉长窗口", size=12, color=ROSE, bold=True)
-tb(s, bx + 0.26, by + 3.00, 3.55, 1.1,
-   "窗口拉长，时间信息是多了，但可用样本数会跟着减半。两个因素混在一起，就说不清是谁的功劳。",
-   size=10.3, color=INK2, line_spacing=1.5)
+tb(s, bx + 0.26, by + 2.60, 3.55, 0.34, "为什么不能直接拉长窗口", size=13, color=ROSE, bold=True)
+tb(s, bx + 0.26, by + 2.98, 3.55, 1.14,
+   "窗口拉长，时间信息多了，但可用样本数会减半。两个因素混在一起，就说不清是谁的功劳。",
+   size=12.5, color=INK2, line_spacing=1.45)
 notes(s, """
 排除了 batch 之后，还剩很多可调的东西。这一页讲怎么系统地排查。
 
@@ -852,24 +854,24 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "排查", "三组改完全部下降，基线反而最高", num=19, accent=ROSE)
-picture(s, "12_ablation.png", 0.55, 1.75, w=8.7)
+picture(s, "12_ablation.png", 0.45, 1.96, w=8.95)
 
-tb(s, 9.55, 1.72, 3.3, 0.34, "关键看最后那列", size=12.5, color=ROSE, bold=True)
+tb(s, 9.55, 1.72, 3.3, 0.34, "关键看最后那列", size=13, color=ROSE, bold=True)
 tb(s, 9.55, 2.12, 3.32, 1.5,
    "训练集和测试集的差都小于 0.06 —— 说明不是训练不够，也不是过拟合，就是单纯地变差了。",
-   size=10.8, color=INK2, line_spacing=1.55)
+   size=13, color=INK2, line_spacing=1.55)
 
 rect(s, 9.43, 3.72, 3.5, 1.55, fill=AMBER_L, line=None, radius=0.08)
-tb(s, 9.61, 3.83, 3.15, 0.28, "patch25 的结论", size=10.8, color=AMBER, bold=True)
+tb(s, 9.61, 3.83, 3.15, 0.28, "patch25 的结论", size=13, color=AMBER, bold=True)
 tb(s, 9.61, 4.13, 3.15, 1.05,
    "在样本量完全不变的前提下，只是把时间切得更细，指标依然下降。\n→ 时间分辨率不是瓶颈。",
-   size=10, color=INK2, line_spacing=1.45)
+   size=13, color=INK2, line_spacing=1.45)
 
-rect(s, 9.43, 5.42, 3.5, 1.0, fill=ROSE_L, line=None, radius=0.08)
-tb(s, 9.61, 5.52, 3.15, 0.28, "统一解释", size=10.8, color=ROSE, bold=True)
-tb(s, 9.61, 5.80, 3.15, 0.55,
+rect(s, 9.43, 5.36, 3.5, 1.32, fill=ROSE_L, line=None, radius=0.08)
+tb(s, 9.61, 5.46, 3.15, 0.28, "统一解释", size=13, color=ROSE, bold=True)
+tb(s, 9.61, 5.74, 3.15, 0.86,
    "为什么这些“改进”全都无效：它们都作用在可调环节，没有一条能补上“片段级时间锚定”需要的信息。",
-   size=9.6, color=INK2, line_spacing=1.4)
+   size=13, color=INK2, line_spacing=1.4)
 notes(s, """
 三组结果全部低于基线。
 
@@ -893,21 +895,21 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "排查", "把九个方向并排看：没有一条路走通", num=20, accent=ROSE)
-picture(s, "10_exclusions.png", 0.18, 1.66, w=9.3)
+picture(s, "10_exclusions.png", 0.28, 1.98, w=8.95)
 
-tb(s, 9.6, 1.70, 3.25, 0.34, "合起来看覆盖面", size=12.5, color=ROSE, bold=True)
+tb(s, 9.6, 1.70, 3.25, 0.34, "合起来看覆盖面", size=13, color=ROSE, bold=True)
 tb(s, 9.6, 2.10, 3.28, 2.0,
    "负样本量、损失函数形式、编码器结构、对齐目标、聚合方式、窗口长度、切片粒度、数据增强 —— 全部逐项排除。",
-   size=10.8, color=INK2, line_spacing=1.55)
+   size=13, color=INK2, line_spacing=1.55)
 
-rect(s, 9.48, 4.32, 3.45, 1.28, fill=TEAL_L, line=None, radius=0.08)
-tb(s, 9.66, 4.43, 3.1, 0.28, "数据侧也试过", size=10.5, color=TEAL, bold=True)
-tb(s, 9.66, 4.71, 3.1, 0.8,
+rect(s, 9.48, 4.26, 3.45, 1.62, fill=TEAL_L, line=None, radius=0.08)
+tb(s, 9.66, 4.43, 3.1, 0.28, "数据侧也试过", size=13, color=TEAL, bold=True)
+tb(s, 9.66, 4.64, 3.1, 1.14,
    "用 CVAE 合成脑电做数据增强（Concept2Brain 范式）。合成信号像脑电，但守不住与音乐的配对，等于稀释配对信息。",
-   size=9.4, color=INK2, line_spacing=1.4)
+   size=13, color=INK2, line_spacing=1.4)
 
 tb(s, 9.6, 5.86, 3.28, 0.6,
-   "→ 剩下的差异，只能归因到信号本身。", size=11.5, color=ROSE, bold=True)
+   "→ 剩下的差异，只能归因到信号本身。", size=13, color=ROSE, bold=True)
 notes(s, """
 把九个方向并排放在一页，是为了让大家看到覆盖面。
 
@@ -928,23 +930,23 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "结论", "两条结论，一句自我定位", num=21, accent=TEAL)
-picture(s, "13_ceiling.png", 0.50, 1.55, w=8.7)
+picture(s, "13_ceiling.png", 0.50, 1.72, w=8.75)
 
-tb(s, 9.6, 1.72, 3.25, 0.34, "结论一", size=12.5, color=TEAL, bold=True)
+tb(s, 9.6, 1.72, 3.25, 0.34, "结论一", size=13, color=TEAL, bold=True)
 tb(s, 9.6, 2.10, 3.28, 1.4,
    "50 选 1 的上限，由“1 秒窗口内片段的可分辨性”决定，不由训练配置决定。",
-   size=11, color=INK2, line_spacing=1.55, bold=True)
+   size=13, color=INK2, line_spacing=1.55, bold=True)
 
-tb(s, 9.6, 3.42, 3.25, 0.34, "结论二", size=12.5, color=TEAL, bold=True)
+tb(s, 9.6, 3.42, 3.25, 0.34, "结论二", size=13, color=TEAL, bold=True)
 tb(s, 9.6, 3.80, 3.28, 1.4,
    "song-acc 的 94.5%，才是这套系统在当前信号条件下真正能做到的水平。",
-   size=11, color=INK2, line_spacing=1.55, bold=True)
+   size=13, color=INK2, line_spacing=1.55, bold=True)
 
-rect(s, 9.48, 5.28, 3.45, 1.15, fill=AMBER_L, line=None, radius=0.08)
-tb(s, 9.66, 5.38, 3.1, 0.28, "和原文差距怎么解释", size=10.5, color=AMBER, bold=True)
-tb(s, 9.66, 5.66, 3.1, 0.7,
+rect(s, 9.48, 5.20, 3.45, 1.46, fill=AMBER_L, line=None, radius=0.08)
+tb(s, 9.66, 5.38, 3.1, 0.28, "和原文差距怎么解释", size=13, color=AMBER, bold=True)
+tb(s, 9.66, 5.58, 3.1, 1.00,
    "倾向于是评估设置不同 / 原文用了更长的上下文建模，不是单纯 batch 大小。这一条属于推测，没有完全证实。",
-   size=9.3, color=INK2, line_spacing=1.4)
+   size=13, color=INK2, line_spacing=1.4)
 notes(s, """
 把前面的东西合起来，得到两条结论。
 
@@ -963,9 +965,9 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "边界", "主动交代：三个容易被问倒的地方", num=22, accent=AMBER)
-picture(s, "14_not_original.png", 0.55, 1.62, w=8.8)
+picture(s, "14_not_original.png", 0.55, 2.22, w=8.75)
 
-tb(s, 9.6, 1.72, 3.25, 0.34, "还有三条边界", size=12.5, color=AMBER, bold=True)
+tb(s, 9.6, 1.72, 3.25, 0.34, "还有三条边界", size=13, color=AMBER, bold=True)
 lim = [
     "结论只在 NMED 数据集、1 秒窗口下成立",
     "没有做跨被试泛化实验（换个人会怎样不清楚）",
@@ -974,14 +976,14 @@ lim = [
 y = 2.14
 for t in lim:
     tb(s, 9.6, y, 0.22, 0.3, "·", size=14, color=AMBER, bold=True)
-    tb(s, 9.86, y, 3.0, 0.66, t, size=10.4, color=INK2, line_spacing=1.5)
+    tb(s, 9.86, y, 3.0, 0.66, t, size=12.5, color=INK2, line_spacing=1.5)
     y += 0.72
 
 rect(s, 9.48, 4.42, 3.45, 2.0, fill=PAPER, line=None, radius=0.10)
-tb(s, 9.66, 4.54, 3.1, 0.3, "为什么要把这些说清楚", size=11, color=INK2, bold=True)
+tb(s, 9.66, 4.54, 3.1, 0.3, "为什么要把这些说清楚", size=13, color=INK2, bold=True)
 tb(s, 9.66, 4.86, 3.1, 1.45,
    "复现的价值在于“诚实”：哪里一致、哪里妥协、哪里做不到，都要能指得出来。\n否则结论会被过度使用。",
-   size=9.8, color=INK2, line_spacing=1.5)
+   size=13, color=INK2, line_spacing=1.5)
 notes(s, """
 这一页是我主动交代的几个点，都是答辩时容易被问到的。
 
@@ -1005,9 +1007,9 @@ notes(s, """
 # =====================================================================
 s = slide()
 head(s, "下一步", "往哪走：四条路，按代价从低到高", num=23, accent=TEAL)
-picture(s, "15_roadmap.png", 0.45, 1.86, w=9.1)
+picture(s, "15_roadmap.png", 0.42, 2.42, w=9.20)
 
-tb(s, 9.85, 1.72, 3.0, 0.34, "每条的代价", size=12.5, color=TEAL, bold=True)
+tb(s, 9.85, 1.72, 3.0, 0.34, "每条的代价", size=13, color=TEAL, bold=True)
 plan = [
     ("现在", "已排除九条，结论可写", TEAL),
     ("近期", "补数据 + 跑满步数，约 1.5 天", AMBER),
@@ -1016,15 +1018,15 @@ plan = [
 ]
 y = 2.14
 for t, d, c in plan:
-    tb(s, 9.85, y, 0.75, 0.28, t, size=10, color=c, bold=True)
-    tb(s, 10.6, y, 2.3, 0.55, d, size=9.8, color=INK2, line_spacing=1.4)
-    y += 0.74
+    tb(s, 9.85, y, 0.75, 0.30, t, size=12, color=c, bold=True)
+    tb(s, 10.6, y, 2.3, 0.58, d, size=12, color=INK2, line_spacing=1.4)
+    y += 0.80
 
-rect(s, 9.72, 5.12, 3.2, 1.32, fill=ROSE_L, line=None, radius=0.10)
-tb(s, 9.90, 5.24, 2.9, 0.28, "一个必须提醒的风险", size=10.2, color=ROSE, bold=True)
-tb(s, 9.90, 5.54, 2.9, 0.82,
-   "加长窗口确实带来更多时间信息，但可用样本数会跟着减少。不控制过拟合，很可能重演 GradCache 那次崩塌。",
-   size=9.2, color=INK2, line_spacing=1.4)
+rect(s, 9.72, 4.94, 3.2, 1.78, fill=ROSE_L, line=None, radius=0.10)
+tb(s, 9.90, 5.10, 2.9, 0.28, "一个必须提醒的风险", size=13, color=ROSE, bold=True)
+tb(s, 9.90, 5.34, 2.9, 1.32,
+   "加长窗口能带来更多时间信息，但可用样本会减少。不控制过拟合，可能重演 GradCache 那次崩塌。",
+   size=13, color=INK2, line_spacing=1.4)
 notes(s, """
 最后说后续方向。我按代价从低到高排了四条。
 
@@ -1046,7 +1048,7 @@ notes(s, """
 # =====================================================================
 s = slide(bg_color=DARK)
 
-tb(s, 0.95, 1.05, 8.0, 0.34, "最后", size=12.5, color=RGBColor(0xFB, 0xBF, 0x24), bold=True)
+tb(s, 0.95, 1.05, 8.0, 0.34, "最后", size=13, color=RGBColor(0xFB, 0xBF, 0x24), bold=True)
 tb(s, 0.95, 1.42, 9.5, 0.75, "两个可以当场核验的点", size=34, color=RGBColor(0xFA, 0xF9, 0xF7), bold=True)
 
 chk = [
@@ -1062,7 +1064,7 @@ for t, d in chk:
     circ.fill.solid(); circ.fill.fore_color.rgb = RGBColor(0xB4, 0x53, 0x09)
     circ.line.fill.background(); circ.shadow.inherit = False
     tb(s, 1.88, y + 0.22, 9.9, 0.36, t, size=16, color=RGBColor(0xFA, 0xF9, 0xF7), bold=True)
-    tb(s, 1.88, y + 0.66, 9.9, 0.42, d, size=11.2, color=RGBColor(0xB8, 0xB3, 0xAE))
+    tb(s, 1.88, y + 0.66, 9.9, 0.42, d, size=12, color=RGBColor(0xB8, 0xB3, 0xAE))
     y += 1.48
 
 bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.98), Inches(5.72), Inches(0.9), Pt(3.5))

@@ -32,8 +32,16 @@ python3 validate_pptx.py    # 交付前必跑：校验 PPTX 结构是否合法
 > 与 16:9 的实际尺寸自相矛盾，PowerPoint 打开即报“内容有问题，是否修复”。
 > `make_pptx.py` 里已处理，`validate_pptx.py` 会检查这一项。
 
-字体：插图脚本默认找 `~/.fonts/NotoSansSC-Regular.otf`（没有则回退 DejaVu，中文会变方块）。
+字体：插图脚本优先用随仓库携带的 `assets/NotoSansSC-Regular.otf`（找不到就直接报错退出，不会再静默变成方块）。
 PPT 里的字体写的是 **Microsoft YaHei**，用 Windows 版 PowerPoint 打开即为最终效果。
+
+排版口径（2026-12 提字一轮）：
+
+- PPT 正文下限 **13pt**，卡片正文 12.5–13pt，页脚/页码 12pt。低于 12pt 的只剩装饰性元素。
+- 插图里的字号下限 **14.5pt**（画布宽 12.8in）。插图会按比例缩放贴到页面上，
+  实际渲染字号 = 图内 pt × 放置宽度 ÷ 12.8，所以图内小于 14.5pt 的文字在投影上会看不清。
+- 改 `make_figures.py` 字号时**只改 `size=`/`fontsize=`**——`rounding_size=`、`linewidth=` 里也带数字，
+  用正则批量替换会误伤（曾把 `rounding_size=0.05` 改成 14.5，整张图被圆角矩形糊住）。
 
 ## 24 页结构
 

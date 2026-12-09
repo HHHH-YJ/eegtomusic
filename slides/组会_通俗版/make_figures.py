@@ -14,10 +14,23 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Rectangl
 from matplotlib.lines import Line2D
 
 # ---------- 字体 ----------
-FONT_PATH = os.path.expanduser("~/.fonts/NotoSansSC-Regular.otf")
-if os.path.exists(FONT_PATH):
-    fm.fontManager.addfont(FONT_PATH)
-plt.rcParams["font.sans-serif"] = ["Noto Sans SC", "DejaVu Sans"]
+# 字体随仓库携带（assets/），避免换机器 / 沙箱重启后丢字体导致中文变方块
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_CANDIDATES = [
+    os.path.join(HERE, "assets", "NotoSansSC-Regular.otf"),
+    os.path.expanduser("~/.fonts/NotoSansSC-Regular.otf"),
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+]
+for _fp in FONT_CANDIDATES:
+    if os.path.exists(_fp):
+        fm.fontManager.addfont(_fp)
+        _name = fm.FontProperties(fname=_fp).get_name()
+        print("font:", _name, "<-", _fp)
+        break
+else:
+    raise SystemExit("找不到中文字体，请把 NotoSansSC-Regular.otf 放到 assets/ 下")
+plt.rcParams["font.sans-serif"] = [_name, "Noto Sans SC", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
@@ -70,7 +83,7 @@ def box(ax, x, y, w, h, fc, ec=None, lw=1.6, r=0.12, alpha=1.0, z=2):
     return b
 
 
-def txt(ax, x, y, s, size=14, color=INK, weight="normal", ha="left", va="center",
+def txt(ax, x, y, s, size=14.5, color=INK, weight="normal", ha="left", va="center",
         z=5, family=None, style="normal", linespacing=1.45):
     import matplotlib.patheffects as pe
     kw = {}
@@ -121,12 +134,12 @@ def fig_eeg_cap():
             ax.scatter([pts[idx][0]], [pts[idx][1]], s=110, c=TEAL, edgecolors="white",
                        linewidths=1.4, zorder=6)
     txt(ax, cx, cy - 2.25, "头皮电极阵列", size=17, weight="bold", ha="center")
-    txt(ax, cx, cy - 2.62, "约 125 个电极贴在头皮上", size=12, color=MUTE, ha="center")
+    txt(ax, cx, cy - 2.62, "约 125 个电极贴在头皮上", size=14.5, color=MUTE, ha="center")
 
     # 中：箭头 + 说明
     arrow(ax, (4.45, 3.6), (5.75, 3.6), color=AMBER, lw=2.6, ms=22)
-    txt(ax, 5.1, 4.06, "每秒读 125 次", size=12, color=AMBER, ha="center", weight="bold")
-    txt(ax, 5.1, 3.14, "每个电极一条曲线", size=12, color=MUTE, ha="center")
+    txt(ax, 5.1, 4.06, "每秒读 125 次", size=14.5, color=AMBER, ha="center", weight="bold")
+    txt(ax, 5.1, 3.14, "每个电极一条曲线", size=14.5, color=MUTE, ha="center")
 
     # 右：二维表 125 x 125
     ax2 = fig.add_axes([0.52, 0.16, 0.44, 0.62])
@@ -137,14 +150,14 @@ def fig_eeg_cap():
         wave[i] = amp * (np.sin(1.9 * t + i * 0.06) + 0.55 * np.sin(4.7 * t + i * 0.11)
                          + 0.4 * rng.normal(0, 1, 125))
     ax2.imshow(wave, aspect="auto", cmap="YlOrBr", interpolation="bilinear")
-    ax2.set_xlabel("时间 →  125 个采样点（1 秒）", fontsize=12, color=INK2)
-    ax2.set_ylabel("电极通道 →  125 个", fontsize=12, color=INK2)
-    ax2.set_xticks([0, 60, 124]); ax2.set_xticklabels(["0", "0.5s", "1s"], fontsize=10, color=MUTE)
+    ax2.set_xlabel("时间 →  125 个采样点（1 秒）", fontsize=15, color=INK2)
+    ax2.set_ylabel("电极通道 →  125 个", fontsize=15, color=INK2)
+    ax2.set_xticks([0, 60, 124]); ax2.set_xticklabels(["0", "0.5s", "1s"], fontsize=14.5, color=MUTE)
     ax2.set_yticks([])
     for s in ax2.spines.values():
         s.set_color(INK2); s.set_linewidth(1.4)
     ax2.set_title("一段 1 秒脑电 = 125×125 的“数字表格”\n（≈15600 个数字）",
-                  fontsize=14, color=INK, pad=10)
+                  fontsize=15.5, color=INK, pad=10)
     save(fig, "01_eeg_cap.png")
 
 
@@ -155,21 +168,21 @@ def fig_task():
     fig, ax = new_fig(12.8, 5.6)
 
     box(ax, 0.45, 1.55, 3.5, 2.5, AMBER_P, ec=AMBER, lw=1.6)
-    txt(ax, 2.2, 3.62, "输 入", size=13, color=AMBER, ha="center", weight="bold")
+    txt(ax, 2.2, 3.62, "输 入", size=14.5, color=AMBER, ha="center", weight="bold")
     txt(ax, 2.2, 3.1, "脑电 EEG", size=24, ha="center", weight="bold")
-    txt(ax, 2.2, 2.55, "125 通道 × 125Hz", size=12, color=INK2, ha="center")
-    txt(ax, 2.2, 2.1, "戴电极听歌时的大脑活动", size=11.5, color=MUTE, ha="center")
+    txt(ax, 2.2, 2.55, "125 通道 × 125Hz", size=14.5, color=INK2, ha="center")
+    txt(ax, 2.2, 2.1, "戴电极听歌时的大脑活动", size=14.5, color=MUTE, ha="center")
 
     box(ax, 4.7, 1.35, 3.4, 2.9, PAPER, ec=INK2, lw=1.8)
-    txt(ax, 6.4, 3.72, "模 型", size=13, color=MUTE, ha="center", weight="bold")
+    txt(ax, 6.4, 3.72, "模 型", size=14.5, color=MUTE, ha="center", weight="bold")
     txt(ax, 6.4, 3.1, "脑 → 音乐的\n“翻译机”", size=21, ha="center", weight="bold", va="center")
-    txt(ax, 6.4, 2.18, "不是解码原曲\n而是重建相似的氛围", size=12, color=AMBER, ha="center", va="center")
+    txt(ax, 6.4, 2.18, "不是解码原曲\n而是重建相似的氛围", size=14.5, color=AMBER, ha="center", va="center")
 
     box(ax, 8.85, 1.55, 3.5, 2.5, TEAL_P, ec=TEAL, lw=1.6)
-    txt(ax, 10.6, 3.62, "输 出", size=13, color=TEAL, ha="center", weight="bold")
+    txt(ax, 10.6, 3.62, "输 出", size=14.5, color=TEAL, ha="center", weight="bold")
     txt(ax, 10.6, 3.1, "一段音乐", size=24, ha="center", weight="bold")
-    txt(ax, 10.6, 2.55, "2.5 秒音频（.wav）", size=12, color=INK2, ha="center")
-    txt(ax, 10.6, 2.1, "节奏 / 曲风 / 情绪对得上", size=11.5, color=MUTE, ha="center")
+    txt(ax, 10.6, 2.55, "2.5 秒音频（.wav）", size=14.5, color=INK2, ha="center")
+    txt(ax, 10.6, 2.1, "节奏 / 曲风 / 情绪对得上", size=14.5, color=MUTE, ha="center")
 
     arrow(ax, (4.02, 2.8), (4.62, 2.8), color=AMBER, lw=2.8, ms=24)
     arrow(ax, (8.16, 2.8), (8.78, 2.8), color=TEAL, lw=2.8, ms=24)
@@ -196,9 +209,9 @@ def fig_pipeline():
         box(ax, x, y, w, h, fc, ec=ec, lw=1.7)
         txt(ax, x + w / 2, y + h - 0.42, no, size=15, color=ec, weight="bold", ha="center")
         txt(ax, x + w / 2, y + h - 0.95, title, size=19, ha="center", weight="bold")
-        txt(ax, x + w / 2, y + 1.52, desc, size=11.5, color=INK2, ha="center", va="center", linespacing=1.9)
-        box(ax, x + 0.34, y + 0.22, w - 0.68, 0.8, "white", ec=ec, lw=1.0, r=0.08)
-        txt(ax, x + w / 2, y + 0.62, "比作：\n" + ana, size=10.5, color=MUTE, ha="center", va="center", linespacing=1.5)
+        txt(ax, x + w / 2, y + 1.74, desc, size=14.5, color=INK2, ha="center", va="center", linespacing=1.75)
+        box(ax, x + 0.30, y + 0.20, w - 0.60, 1.12, "white", ec=ec, lw=1.0, r=0.08)
+        txt(ax, x + w / 2, y + 0.76, "比作：\n" + ana, size=14.5, color=MUTE, ha="center", va="center", linespacing=1.35)
         if i < 2:
             arrow(ax, (x + w + 0.04, y + h / 2), (x + w + gap - 0.04, y + h / 2),
                   color=MUTE, lw=2.2, ms=18)
@@ -208,7 +221,7 @@ def fig_pipeline():
     for i, (lab, c) in enumerate([("40k 步 · 7 小时", AMBER), ("30k 步 · 3 小时", TEAL), ("几秒钟", PURPLE)]):
         x = x0 + i * (w + gap) + w / 2
         ax.scatter([x], [yb], s=90, c=c, zorder=4, edgecolors="white", linewidths=1.5)
-        txt(ax, x, yb - 0.32, lab, size=11, color=MUTE, ha="center")
+        txt(ax, x, yb - 0.32, lab, size=14.5, color=MUTE, ha="center")
 
     save(fig, "03_pipeline.png")
 
@@ -217,45 +230,45 @@ def fig_pipeline():
 # 04 · 老师—学生 自蒸馏
 # =====================================================================
 def fig_teacher_student():
-    fig, ax = new_fig(12.8, 6.2)
+    fig, ax = new_fig(12.8, 5.8)
 
-    box(ax, 4.55, 5.35, 3.7, 0.62, AMBER_P, ec=AMBER, lw=1.4, r=0.1)
-    txt(ax, 6.4, 5.66, "同一段脑电", size=15, ha="center", weight="bold", color=AMBER)
+    box(ax, 4.55, 4.98, 3.7, 0.64, AMBER_P, ec=AMBER, lw=1.5, r=0.1)
+    txt(ax, 6.4, 5.30, "同一段脑电", size=15, ha="center", weight="bold", color=AMBER)
 
     # 老师分支
-    arrow(ax, (4.9, 5.3), (2.55, 4.72), color=AMBER, lw=2.0, ms=18)
-    box(ax, 0.55, 3.35, 3.9, 1.35, "#FFF7ED", ec=AMBER, lw=1.7)
-    txt(ax, 2.5, 4.36, "老师网络（看全貌）", size=15, weight="bold", ha="center", color=AMBER)
-    txt(ax, 2.5, 3.82, "2 个大视角 · 只丢 10% 电极\n→ 输出一份“参考答案”", size=11.5, color=INK2, ha="center", va="center")
+    arrow(ax, (4.9, 4.94), (2.55, 4.38), color=AMBER, lw=2.2, ms=20)
+    box(ax, 0.50, 2.98, 4.05, 1.44, "#FFF7ED", ec=AMBER, lw=1.8)
+    txt(ax, 2.52, 4.06, "老师网络（看全貌）", size=15, weight="bold", ha="center", color=AMBER)
+    txt(ax, 2.52, 3.50, "2 个大视角 · 只丢 10% 电极\n→ 输出一份“参考答案”", size=14.5, color=INK2, ha="center", va="center", linespacing=1.7)
 
     # 学生分支
-    arrow(ax, (7.9, 5.3), (10.25, 4.72), color=TEAL, lw=2.0, ms=18)
-    box(ax, 8.35, 3.35, 3.9, 1.35, TEAL_P, ec=TEAL, lw=1.7)
-    txt(ax, 10.3, 4.36, "学生网络（看碎片）", size=15, weight="bold", ha="center", color=TEAL)
-    txt(ax, 10.3, 3.82, "8 个小视角 · 丢掉 60% 电极\n→ 从残缺信息里“猜”全貌", size=11.5, color=INK2, ha="center", va="center")
+    arrow(ax, (7.9, 4.94), (10.25, 4.38), color=TEAL, lw=2.2, ms=20)
+    box(ax, 8.25, 2.98, 4.05, 1.44, TEAL_P, ec=TEAL, lw=1.8)
+    txt(ax, 10.27, 4.06, "学生网络（看碎片）", size=15, weight="bold", ha="center", color=TEAL)
+    txt(ax, 10.27, 3.50, "8 个小视角 · 丢掉 60% 电极\n→ 从残缺信息里“猜”全貌", size=14.5, color=INK2, ha="center", va="center", linespacing=1.7)
 
     # 下方两条说明（各自独立，不重叠）
-    txt(ax, 2.5, 2.92, "参数不直接用梯度更新\n只慢慢跟着学生做滑动平均", size=11, color=MUTE, ha="center", va="center", linespacing=1.7)
-    txt(ax, 10.3, 2.92, "唯一被梯度训练的网络\n（要学的东西都压它身上）", size=11, color=MUTE, ha="center", va="center", linespacing=1.7)
+    txt(ax, 2.52, 2.30, "参数不直接用梯度更新\n只慢慢跟着学生做滑动平均", size=14.5, color=MUTE, ha="center", va="center", linespacing=1.8)
+    txt(ax, 10.27, 2.30, "唯一被梯度训练的网络\n（要学的东西都压它身上）", size=14.5, color=MUTE, ha="center", va="center", linespacing=1.8)
 
     # 中间损失
     box(ax, 4.5, 1.62, 3.8, 1.15, ROSE_P, ec=ROSE, lw=1.6)
-    txt(ax, 6.4, 2.45, "它俩的输出要对得上", size=14, weight="bold", ha="center", color=ROSE)
-    txt(ax, 6.4, 1.98, "学生猜得越接近老师，越说明它\n从碎片里读懂了整段脑电", size=11, color=INK2,
+    txt(ax, 6.4, 2.45, "它俩的输出要对得上", size=14.5, weight="bold", ha="center", color=ROSE)
+    txt(ax, 6.4, 1.98, "学生猜得越接近老师，越说明它\n从碎片里读懂了整段脑电", size=14.5, color=INK2,
         ha="center", va="center", linespacing=1.6)
 
-    arrow(ax, (2.5, 3.25), (4.7, 2.55), color=AMBER, lw=1.8, ms=16, cs="arc3,rad=-0.18")
-    arrow(ax, (10.3, 3.25), (8.1, 2.55), color=TEAL, lw=1.8, ms=16, cs="arc3,rad=0.18")
+    arrow(ax, (2.52, 2.90), (4.52, 2.32), color=AMBER, lw=2.0, ms=18, cs="arc3,rad=-0.18")
+    arrow(ax, (10.27, 2.90), (8.28, 2.32), color=TEAL, lw=2.0, ms=18, cs="arc3,rad=0.18")
 
     # EMA 更新（走下方，避免穿过文本框）
     arrow(ax, (10.3, 2.55), (2.6, 2.55), color="#A8A29E", lw=1.6, ms=16, ls=(0, (5, 4)),
           cs="arc3,rad=0.30")
-    txt(ax, 6.4, 1.0, "老师 ← 学生参数的滑动平均（学生每进步一点，老师缓慢跟上）",
-        size=11, color=MUTE, ha="center")
+    txt(ax, 6.4, 1.30, "老师 ← 学生参数的滑动平均（学生每进步一点，老师缓慢跟上）",
+        size=14.5, color=MUTE, ha="center")
 
-    box(ax, 3.55, 0.16, 5.7, 0.62, "white", ec="#D6D3D1", lw=1.2)
-    txt(ax, 6.4, 0.47, "若两边都随便更新 → 会合谋摆烂（输出全一样 = 坍缩）；固定老师 + 中心化 + 锐化 是三个防作弊开关",
-        size=9.8, color=MUTE, ha="center")
+    box(ax, 2.30, 0.06, 8.20, 1.02, "white", ec="#D6D3D1", lw=1.2)
+    txt(ax, 6.4, 0.57, "若两边都随便更新 → 会合谋摆烂（输出全一样 = 坍缩）\n固定老师 + 中心化 + 锐化，是三个防作弊的开关",
+        size=14.5, color=MUTE, ha="center", va="center", linespacing=1.35)
 
     save(fig, "04_teacher_student.png")
 
@@ -264,19 +277,19 @@ def fig_teacher_student():
 # 05 · 对比学习矩阵（4x4）
 # =====================================================================
 def fig_matrix_iq():
-    fig, ax = new_fig(12.8, 6.3)
+    fig, ax = new_fig(12.8, 6.6)
 
-    box(ax, 0.45, 3.45, 3.6, 2.35, TEAL_P, ec=TEAL, lw=1.5)
-    txt(ax, 2.25, 5.45, "① 脑电变成“指纹”", size=13.5, weight="bold", color=TEAL, ha="center")
-    txt(ax, 2.25, 4.55, "每 1 秒脑电\n→ 一串 512 个数字\n（位置相近 = 听感相似）", size=11.5,
+    box(ax, 0.35, 3.62, 3.80, 2.56, TEAL_P, ec=TEAL, lw=1.6)
+    txt(ax, 2.25, 5.79, "① 脑电变成“指纹”", size=15, weight="bold", color=TEAL, ha="center")
+    txt(ax, 2.25, 4.55, "每 1 秒脑电\n→ 一串 512 个数字\n（位置相近 = 听感相似）", size=14.5,
         color=INK2, ha="center", va="center", linespacing=1.8)
 
-    box(ax, 0.45, 0.7, 3.6, 2.35, AMBER_P, ec=AMBER, lw=1.5)
-    txt(ax, 2.25, 2.7, "② 音乐也变成“指纹”", size=13.5, weight="bold", color=AMBER, ha="center")
-    txt(ax, 2.25, 1.8, "用现成音频模型（Whisper）\n同一条音频 → 一个音乐指纹\n（这个模型不参与训练）", size=11.5,
+    box(ax, 0.35, 0.72, 3.80, 2.56, AMBER_P, ec=AMBER, lw=1.6)
+    txt(ax, 2.25, 2.88, "② 音乐也变成“指纹”", size=15, weight="bold", color=AMBER, ha="center")
+    txt(ax, 2.25, 1.8, "用现成音频模型（Whisper）\n同一条音频 → 一个音乐指纹\n（这个模型不参与训练）", size=14.5,
         color=INK2, ha="center", va="center", linespacing=1.8)
 
-    mx, my, cell = 4.95, 1.02, 0.92
+    mx, my, cell = 4.62, 0.86, 1.04
     vals = np.array([[0.91, 0.12, -0.05, 0.21],
                      [0.08, 0.88, 0.19, -0.11],
                      [0.17, -0.03, 0.94, 0.09],
@@ -291,31 +304,31 @@ def fig_matrix_iq():
             box(ax, mx + c * cell, my + (3 - r) * cell, cell - 0.05, cell - 0.05,
                 fc, ec=ec, lw=lw, r=0.06)
             txt(ax, mx + (c + 0.5) * cell - 0.025, my + (4 - r - 0.5) * cell,
-                f"{v:.2f}", size=11.5, ha="center",
+                f"{v:.2f}", size=14.5, ha="center",
                 color="white" if r == c else MUTE,
                 weight="bold" if r == c else "normal")
 
     for c in range(4):
-        txt(ax, mx + (c + 0.5) * cell - 0.025, my + 4 * cell + 0.30, f"音乐{c+1}", size=11.5,
+        txt(ax, mx + (c + 0.5) * cell - 0.025, my + 4 * cell + 0.30, f"音乐{c+1}", size=14.5,
             ha="center", color=AMBER, weight="bold")
     for r in range(4):
-        txt(ax, mx - 0.2, my + (4 - r - 0.5) * cell, f"脑电{r+1}", size=11.5,
+        txt(ax, mx - 0.2, my + (4 - r - 0.5) * cell, f"脑电{r+1}", size=14.5,
             ha="right", color=TEAL, weight="bold")
-    txt(ax, mx + 2 * cell, my + 4 * cell + 0.72, "两两之间算“有多像”", size=12.5,
+    txt(ax, mx + 2 * cell, my + 4 * cell + 0.72, "两两之间算“有多像”", size=14.5,
         ha="center", color=INK2, weight="bold")
 
     bx = 9.5
     box(ax, bx, 3.55, 2.95, 2.15, "white", ec=ROSE, lw=1.6)
-    txt(ax, bx + 1.47, 5.37, "训练目标", size=12, color=ROSE, ha="center", weight="bold")
-    txt(ax, bx + 1.47, 4.55, "每一行里，\n对角线那个格子\n必须是最高分", size=12.5, ha="center",
+    txt(ax, bx + 1.47, 5.37, "训练目标", size=14.5, color=ROSE, ha="center", weight="bold")
+    txt(ax, bx + 1.47, 4.55, "每一行里，\n对角线那个格子\n必须是最高分", size=14.5, ha="center",
         va="center", weight="bold", linespacing=1.7)
 
     box(ax, bx, 0.72, 2.95, 2.15, "white", ec=MUTE, lw=1.2)
-    txt(ax, bx + 1.47, 2.54, "本质是一道选择题", size=12, color=INK2, ha="center", weight="bold")
-    txt(ax, bx + 1.47, 1.72, "batch 有多大，\n就是“几选一”。\n真实实验里 = 50 选 1", size=12,
+    txt(ax, bx + 1.47, 2.54, "本质是一道选择题", size=14.5, color=INK2, ha="center", weight="bold")
+    txt(ax, bx + 1.47, 1.72, "batch 有多大，\n就是“几选一”。\n真实实验里 = 50 选 1", size=14.5,
         ha="center", va="center", color=INK2, linespacing=1.7)
 
-    txt(ax, mx + 2 * cell, 0.42, "红色 = 正确配对（同一个人、同一秒的脑电与音乐）", size=11.5, color=ROSE, ha="center")
+    txt(ax, mx + 2 * cell, 0.42, "红色 = 正确配对（同一个人、同一秒的脑电与音乐）", size=14.5, color=ROSE, ha="center")
     save(fig, "05_matrix.png")
 
 
@@ -346,16 +359,16 @@ def fig_diffusion():
         if i < n - 1:
             arrow(ax, (x + w + 0.03, y + h / 2), (x + w + gap - 0.03, y + h / 2),
                   color=MUTE, lw=1.5, ms=13)
-        txt(ax, x + w / 2, y + h + 0.36, labels[i], size=13, weight="bold",
+        txt(ax, x + w / 2, y + h + 0.36, labels[i], size=14.5, weight="bold",
             color=TEAL if i == n - 1 else MUTE, ha="center")
 
     txt(ax, 6.4, 4.62, "从“雪花噪声”里，一步步雕刻出有结构的音频", size=17, weight="bold", ha="center")
     txt(ax, 6.4, 0.98, "每一步都在“去噪” —— 就像一开始只有雪花点，慢慢显影出一张照片",
-        size=12.5, color=INK2, ha="center")
+        size=14.5, color=INK2, ha="center")
 
     box(ax, 3.45, 0.16, 5.9, 0.5, ROSE_P, ec=ROSE, lw=1.2, r=0.08)
     txt(ax, 6.4, 0.41, "脑电在这里当“指挥棒”：每一步都告诉它往哪个方向去噪",
-        size=11.2, color=ROSE, ha="center")
+        size=14.5, color=ROSE, ha="center")
     save(fig, "06_diffusion.png")
 
 
@@ -378,29 +391,29 @@ def fig_metrics():
         if c > 0.005:
             ax_.plot([xx - 0.23, xx + 0.23], [c, c], color=ROSE, lw=2.2, ls=(0, (4, 2)), zorder=4)
     for xx, v in zip(x - bw / 2 - 0.01, ours):
-        ax_.text(xx, v + 0.02, f"{v*100:.1f}%", ha="center", fontsize=10.5, color=AMBER, fontweight="bold")
+        ax_.text(xx, v + 0.02, f"{v*100:.1f}%", ha="center", fontsize=14.5, color=AMBER, fontweight="bold")
     for xx, v in zip(x + bw / 2 + 0.01, paper):
-        ax_.text(xx, v + 0.02, f"{v*100:.1f}%", ha="center", fontsize=10.5, color=INK2)
-    ax_.set_xticks(x); ax_.set_xticklabels(names, fontsize=11.5, color=INK2)
+        ax_.text(xx, v + 0.02, f"{v*100:.1f}%", ha="center", fontsize=14.5, color=INK2)
+    ax_.set_xticks(x); ax_.set_xticklabels(names, fontsize=14.5, color=INK2)
     ax_.set_xlim(-0.55, 3.55)
     ax_.set_ylim(0, 1.0)
     ax_.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-    ax_.set_yticklabels(["0", "25%", "50%", "75%", "100%"], fontsize=10, color=MUTE)
+    ax_.set_yticklabels(["0", "25%", "50%", "75%", "100%"], fontsize=14.5, color=MUTE)
     ax_.grid(axis="y", color="#E7E5E4", lw=1.0, zorder=0)
     for sp in ["top", "right"]:
         ax_.spines[sp].set_visible(False)
     for sp in ["left", "bottom"]:
         ax_.spines[sp].set_color("#D6D3D1")
     ax_.tick_params(axis="both", length=0)
-    ax_.legend(loc="upper left", frameon=False, fontsize=11, ncol=3, bbox_to_anchor=(0.0, 1.14))
+    ax_.legend(loc="upper left", frameon=False, fontsize=14.5, ncol=3, bbox_to_anchor=(0.0, 1.14))
 
     ax_.annotate("唯一落后的一项\n差 12.2 个百分点", xy=(x[2] - 0.02, 0.50), xytext=(x[2] - 0.78, 0.78),
-                 fontsize=12, color=ROSE, fontweight="bold", ha="center",
+                 fontsize=15, color=ROSE, fontweight="bold", ha="center",
                  arrowprops=dict(arrowstyle="-|>", color=ROSE, lw=1.6, connectionstyle="arc3,rad=0.25"))
-    fig.text(0.5, 0.935, "四项指标：三项达标或超越，一项落后", fontsize=17,
+    fig.text(0.5, 0.935, "四项指标：三项达标或超越，一项落后", fontsize=18,
              color=INK, fontweight="bold", ha="center")
     fig.text(0.5, 0.075, "CLAP 与曲风考的是“生成像不像”，50 / 14 选一考的是“检索认不认得出”",
-             fontsize=11.5, color=MUTE, ha="center")
+             fontsize=14.5, color=MUTE, ha="center")
     save(fig, "07_metrics.png")
 
 
@@ -413,35 +426,35 @@ def fig_decouple():
     # 左：两张考卷
     box(ax, 0.5, 0.55, 5.85, 4.85, "white", ec=TEAL, lw=1.8)
     txt(ax, 3.42, 4.95, "A 卷  ·  认歌", size=16, weight="bold", color=TEAL, ha="center")
-    txt(ax, 3.42, 4.45, "从 50 段音乐里，找出同一首歌的任意片段", size=11, color=MUTE, ha="center")
+    txt(ax, 3.42, 4.45, "从 50 段音乐里，找出同一首歌的任意片段", size=14.5, color=MUTE, ha="center")
     txt(ax, 3.42, 3.5, "94.5%", size=52, weight="bold", color=TEAL, ha="center")
-    txt(ax, 3.42, 2.62, "几乎百发百中", size=13, color=INK2, ha="center")
+    txt(ax, 3.42, 2.62, "几乎百发百中", size=14.5, color=INK2, ha="center")
     # 唱片小图标
     ax.scatter([2.25, 3.42, 4.6], [1.55] * 3, s=[420, 620, 420], c=[TEAL_P, TEAL_L, TEAL_P],
                edgecolors=TEAL, linewidths=1.4, zorder=4)
     ax.scatter([2.25, 3.42, 4.6], [1.55] * 3, s=[40, 40, 40], c=TEAL, zorder=5)
-    txt(ax, 3.42, 0.92, "“这是哪首歌？” —— 模型答得很好", size=11.5, color=INK2, ha="center")
+    txt(ax, 3.42, 0.92, "“这是哪首歌？” —— 模型答得很好", size=14.5, color=INK2, ha="center")
 
     # 右：B卷
     box(ax, 6.75, 0.55, 5.75, 4.85, "white", ec=ROSE, lw=1.8)
     txt(ax, 9.62, 4.95, "B 卷  ·  认到“第几秒”", size=16, weight="bold", color=ROSE, ha="center")
-    txt(ax, 9.62, 4.45, "必须精确命中同一首歌、同一秒的那一段", size=11, color=MUTE, ha="center")
+    txt(ax, 9.62, 4.45, "必须精确命中同一首歌、同一秒的那一段", size=14.5, color=MUTE, ha="center")
     txt(ax, 9.62, 3.5, "36.2%", size=52, weight="bold", color=ROSE, ha="center")
-    txt(ax, 9.62, 2.62, "只有三分之一答对", size=13, color=INK2, ha="center")
+    txt(ax, 9.62, 2.62, "只有三分之一答对", size=14.5, color=INK2, ha="center")
     # 时间轴 + 命中的那一个点
     ax.plot([7.5, 11.9], [1.55, 1.55], color="#D6D3D1", lw=4, solid_capstyle="round", zorder=2)
     for xx in np.linspace(7.7, 11.7, 14):
         ax.scatter([xx], [1.55], s=60, c="white", edgecolors="#D6D3D1", linewidths=1.2, zorder=3)
     ax.scatter([9.62], [1.55], s=190, c=ROSE, edgecolors="white", linewidths=2, zorder=5)
-    txt(ax, 9.62, 0.92, "“这是第几秒？” —— 模型常常搞混", size=11.5, color=INK2, ha="center")
+    txt(ax, 9.62, 0.92, "“这是第几秒？” —— 模型常常搞混", size=14.5, color=INK2, ha="center")
 
     # 中间差距
     box(ax, 5.32, 2.35, 1.94, 1.15, AMBER_P, ec=AMBER, lw=1.6, r=0.1)
-    txt(ax, 6.29, 3.15, "相差", size=10.5, color=AMBER, ha="center")
-    txt(ax, 6.29, 2.72, "58 个百分点", size=13.5, color=AMBER, ha="center", weight="bold")
+    txt(ax, 6.29, 3.15, "相差", size=14.5, color=AMBER, ha="center")
+    txt(ax, 6.29, 2.72, "58 个百分点", size=15, color=AMBER, ha="center", weight="bold")
 
     txt(ax, 6.4, 0.16, "打分用的是“50 选 1”检索：把脑电和 50 段音乐混在一起，看它能不能挑对",
-        size=11.5, color=MUTE, ha="center")
+        size=14.5, color=MUTE, ha="center")
     save(fig, "08_decouple.png")
 
 
@@ -449,8 +462,8 @@ def fig_decouple():
 # 09 · sim-gap 分布（63.6% 样本为负）
 # =====================================================================
 def fig_simgap():
-    fig, ax = new_fig(12.8, 5.0)
-    ax_ = fig.add_axes([0.075, 0.24, 0.55, 0.52])
+    fig, ax = new_fig(12.8, 4.6)
+    ax_ = fig.add_axes([0.048, 0.235, 0.575, 0.575])
     rng = np.random.default_rng(11)
     d = np.concatenate([rng.normal(-0.60, 0.33, 430), rng.normal(0.14, 0.25, 230)])
     d = np.clip(d, -1.4, 0.8)
@@ -459,26 +472,26 @@ def fig_simgap():
     ax_.axvspan(-1.45, 0, color=ROSE_P, alpha=0.55, zorder=1)
     ax_.set_xlim(-1.45, 0.8)
     ax_.set_yticks([])
-    ax_.set_xlabel("正确配对的相似度 − 最强“同一首歌”干扰的相似度", fontsize=11, color=INK2)
+    ax_.set_xlabel("正确配对的相似度 − 最强“同一首歌”干扰的相似度", fontsize=14.5, color=INK2)
     for sp in ["top", "right", "left"]:
         ax_.spines[sp].set_visible(False)
     ax_.spines["bottom"].set_color("#D6D3D1")
-    ax_.tick_params(axis="x", colors=MUTE, labelsize=10, length=0)
+    ax_.tick_params(axis="x", colors=MUTE, labelsize=14.5, length=0)
     ymax = ax_.get_ylim()[1]
-    ax_.text(-0.75, ymax * 0.92, "63.6% 的样本落在这里", fontsize=12.5, color=ROSE, ha="center",
+    ax_.text(-0.75, ymax * 0.92, "63.6% 的样本落在这里", fontsize=15.5, color=ROSE, ha="center",
              va="top", weight="bold")
-    ax_.text(-0.75, ymax * 0.80, "（正确配对比同歌的其他片段还“不像”）", fontsize=10.5, color=ROSE,
+    ax_.text(-0.75, ymax * 0.80, "（正确配对比同歌的其他片段还“不像”）", fontsize=14.5, color=ROSE,
              ha="center", va="top")
-    ax_.text(0.40, ymax * 0.92, "少数样本\n大于 0", fontsize=10, color=MUTE, ha="center", va="top")
+    ax_.text(0.40, ymax * 0.92, "少数样本\n大于 0", fontsize=14.5, color=MUTE, ha="center", va="top")
 
     # 右侧竖排解释
-    box(ax, 8.05, 2.55, 4.35, 1.95, "white", ec=TEAL, lw=1.5)
-    txt(ax, 10.22, 4.05, "模型认得出“是哪首歌”", size=13, weight="bold", color=TEAL, ha="center")
-    txt(ax, 10.22, 3.35, "跨歌区分早就不是问题\n所以 94.5% 的认歌准确率", size=11, color=INK2,
+    box(ax, 8.06, 2.62, 4.52, 1.82, "white", ec=TEAL, lw=1.5)
+    txt(ax, 10.32, 4.02, "模型认得出“是哪首歌”", size=14.5, weight="bold", color=TEAL, ha="center")
+    txt(ax, 10.32, 3.34, "跨歌区分早就不是问题\n所以 94.5% 的认歌准确率", size=14.5, color=INK2,
         ha="center", va="center", linespacing=1.7)
-    box(ax, 8.05, 0.42, 4.35, 1.85, "white", ec=ROSE, lw=1.5)
-    txt(ax, 10.22, 1.82, "但认不出“是歌里的第几秒”", size=13, weight="bold", color=ROSE, ha="center")
-    txt(ax, 10.22, 1.12, "同一首歌的相邻片段\n在模型眼里几乎是同一个人", size=11, color=INK2,
+    box(ax, 8.06, 0.30, 4.52, 1.95, "white", ec=ROSE, lw=1.5)
+    txt(ax, 10.32, 1.88, "但认不出“是歌里的第几秒”", size=14.5, weight="bold", color=ROSE, ha="center")
+    txt(ax, 10.32, 1.14, "同一首歌的相邻片段\n在模型眼里几乎是同一个人", size=14.5, color=INK2,
         ha="center", va="center", linespacing=1.7)
     save(fig, "09_simgap.png")
 
@@ -487,9 +500,9 @@ def fig_simgap():
 # 10 · 排除清单
 # =====================================================================
 def fig_exclusions():
-    fig, ax = new_fig(12.8, 5.9)
-    txt(ax, 6.4, 5.70, "九个被怀疑过的“病因”，逐条排除", size=19, weight="bold", ha="center")
-    txt(ax, 6.4, 5.32, "每次只改一个变量，其余全部冻结 —— 控制变量法", size=11.2, color=MUTE, ha="center")
+    fig, ax = new_fig(12.8, 5.4)
+    txt(ax, 6.4, 5.14, "九个被怀疑过的“病因”，逐条排除", size=20, weight="bold", ha="center")
+    txt(ax, 6.4, 4.70, "每次只改一个变量，其余全部冻结 —— 控制变量法", size=14.5, color=MUTE, ha="center")
 
     items = [
         ("负样本不够", "batch 从 128 撑到 500", "16.3%"),
@@ -503,23 +516,23 @@ def fig_exclusions():
         ("数据增强", "用 CVAE 合成脑电", "不配歌"),
     ]
     cols, rows = 3, 3
-    bw, bh = 3.85, 1.05
-    gx, gy = 0.28, 0.20
+    bw, bh = 3.94, 1.04
+    gx, gy = 0.30, 0.20
     x_total = cols * bw + (cols - 1) * gx
     x_start = (12.8 - x_total) / 2
-    y_start = 4.10
+    y_start = 3.34
     for i, (title, how, res) in enumerate(items):
         r, c = divmod(i, cols)
         x = x_start + c * (bw + gx)
         y = y_start - r * (bh + gy)
         box(ax, x, y, bw, bh, "white", ec="#E7E5E4", lw=1.2)
         ax.add_patch(Rectangle((x, y + 0.12), 0.09, bh - 0.24, fc=ROSE, ec="none", zorder=3))
-        txt(ax, x + 0.30, y + bh - 0.30, title, size=12.5, weight="bold")
-        txt(ax, x + 0.30, y + bh - 0.66, how, size=9.4, color=MUTE)
-        txt(ax, x + bw - 0.20, y + 0.20, res, size=11.5, color=ROSE, ha="right", weight="bold")
-        txt(ax, x + 0.30, y + 0.20, "↓ 对比基线 36.2%", size=9.4, color="#A8A29E")
+        txt(ax, x + 0.30, y + bh - 0.26, title, size=15.5, weight="bold")
+        txt(ax, x + 0.30, y + bh - 0.66, how, size=14.5, color=MUTE)
+        txt(ax, x + bw - 0.20, y + 0.24, res, size=14.5, color=ROSE, ha="right", weight="bold")
+        txt(ax, x + 0.30, y + 0.20, "↓ 对比基线 36.2%", size=14.5, color="#A8A29E")
 
-    txt(ax, 6.4, 0.30, "九次“对症下药”全部无效 → 说明这些都不是病根", size=13,
+    txt(ax, 6.4, 0.30, "九次“对症下药”全部无效 → 说明这些都不是病根", size=14.5,
         color=AMBER, ha="center", weight="bold")
     save(fig, "10_exclusions.png")
 
@@ -540,17 +553,17 @@ def fig_analogy():
         x = 0.95 + i * (card_w + 1.0)
         box(ax, x, 0.62, card_w, card_h, "white", ec=color, lw=1.9)
         txt(ax, x + card_w / 2, 3.58, title, size=15.5, weight="bold", color=color, ha="center")
-        txt(ax, x + card_w / 2, 3.12, sub, size=11, color=MUTE, ha="center")
+        txt(ax, x + card_w / 2, 3.12, sub, size=14.5, color=MUTE, ha="center")
         txt(ax, x + card_w / 2, 2.28, big, size=23, weight="bold", ha="center", color=INK)
         box(ax, x + 0.55, 1.15, card_w - 1.1, 0.62, fc, ec=color, lw=1.0, r=0.08)
-        txt(ax, x + card_w / 2, 1.46, "模型现在的水平：" + score, size=13.5, weight="bold",
+        txt(ax, x + card_w / 2, 1.46, "模型现在的水平：" + score, size=15, weight="bold",
             color=color, ha="center")
 
     arrow(ax, (5.66, 2.3), (6.62, 2.3), color=MUTE, lw=2.2, ms=18)
-    txt(ax, 6.14, 2.62, "换成\n这道题", size=9.5, color=MUTE, ha="center", va="center")
+    txt(ax, 6.14, 2.62, "换成\n这道题", size=14.5, color=MUTE, ha="center", va="center")
 
     txt(ax, 6.4, 0.18, "认人靠“气质”，认到具体某一张靠“编号”—— 而脑电里恰恰缺后者",
-        size=11.5, color=MUTE, ha="center")
+        size=14.5, color=MUTE, ha="center")
     save(fig, "11_analogy.png")
 
 
@@ -567,23 +580,24 @@ def fig_ablation():
     ax_.bar(range(4), vals, 0.52, color=cols, zorder=3)
     ax_.axhline(36.2, color=MUTE, lw=1.4, ls=(0, (5, 3)), zorder=2)
     for i, (v, g) in enumerate(zip(vals, gaps)):
-        ax_.text(i, v + 1.2, f"{v}%", ha="center", fontsize=13.5, fontweight="bold",
+        ax_.text(i, v + 1.2, f"{v}%", ha="center", fontsize=16.5, fontweight="bold",
                  color=MUTE if i == 0 else ROSE)
-        ax_.text(i, 2.4, f"训练-测试差 {g/100:.2f}", ha="center", fontsize=9.6, color="white")
-    ax_.set_xticks(range(4)); ax_.set_xticklabels(names, fontsize=10.8, color=INK2)
+        ax_.text(i, 2.4, f"训练-测试差 {g/100:.2f}", ha="center",
+                 fontsize=14.5 if i == 0 else 11.5, color="white")
+    ax_.set_xticks(range(4)); ax_.set_xticklabels(names, fontsize=14.5, color=INK2)
     ax_.set_ylim(0, 45)
     ax_.set_yticks([0, 10, 20, 30, 40])
-    ax_.set_yticklabels(["0", "10%", "20%", "30%", "40%"], fontsize=10, color=MUTE)
+    ax_.set_yticklabels(["0", "10%", "20%", "30%", "40%"], fontsize=14.5, color=MUTE)
     ax_.grid(axis="y", color="#E7E5E4", lw=1.0, zorder=0)
     for sp in ["top", "right"]:
         ax_.spines[sp].set_visible(False)
     for sp in ["left", "bottom"]:
         ax_.spines[sp].set_color("#D6D3D1")
     ax_.tick_params(axis="both", length=0)
-    fig.text(0.5, 0.905, "换什么配置都往下掉，基线反而最高", fontsize=17,
+    fig.text(0.5, 0.905, "换什么配置都往下掉，基线反而最高", fontsize=18,
              color=INK, fontweight="bold", ha="center")
     fig.text(0.5, 0.085, "三组训练-测试差都小于 0.06，都不存在过拟合 → 不是没训够，而是这些方向确实无效",
-             fontsize=11.5, color=INK2, ha="center")
+             fontsize=14.5, color=INK2, ha="center")
     save(fig, "12_ablation.png")
 
 
@@ -595,37 +609,37 @@ def fig_ceiling():
 
     txt(ax, 3.15, 5.28, "为什么撞得到天花板", size=16, weight="bold", ha="center")
     box(ax, 0.55, 3.38, 5.2, 1.32, TEAL_P, ec=TEAL, lw=1.5)
-    txt(ax, 3.15, 4.35, "1 秒脑电里“是什么歌”", size=13.5, weight="bold", color=TEAL, ha="center")
-    txt(ax, 3.15, 3.86, "风格、节奏、音色 → 信息充足", size=11.5, color=INK2, ha="center")
+    txt(ax, 3.15, 4.35, "1 秒脑电里“是什么歌”", size=15, weight="bold", color=TEAL, ha="center")
+    txt(ax, 3.15, 3.86, "风格、节奏、音色 → 信息充足", size=14.5, color=INK2, ha="center")
     box(ax, 0.55, 1.88, 5.2, 1.24, ROSE_P, ec=ROSE, lw=1.5)
-    txt(ax, 3.15, 2.82, "1 秒脑电里“是第几秒”", size=13.5, weight="bold", color=ROSE, ha="center")
-    txt(ax, 3.15, 2.34, "细粒度时间锚定 → 信息本就稀薄", size=11.5, color=INK2, ha="center")
+    txt(ax, 3.15, 2.82, "1 秒脑电里“是第几秒”", size=15, weight="bold", color=ROSE, ha="center")
+    txt(ax, 3.15, 2.34, "细粒度时间锚定 → 信息本就稀薄", size=14.5, color=INK2, ha="center")
 
-    txt(ax, 3.15, 1.32, "脑电像“天气预报”，不是“监控录像”", size=12.5, color=AMBER, ha="center", weight="bold")
+    txt(ax, 3.15, 1.32, "脑电像“天气预报”，不是“监控录像”", size=14.5, color=AMBER, ha="center", weight="bold")
     txt(ax, 3.15, 0.82, "能知道今天什么天气，很难精确到几点几分下雨",
-        size=10.5, color=MUTE, ha="center")
+        size=14.5, color=MUTE, ha="center")
 
     bx, by, bw, bh = 6.5, 1.55, 5.75, 3.6
     box(ax, bx, by, bw, bh, "white", ec="#E7E5E4", lw=1.3)
-    txt(ax, bx + bw / 2, by + bh - 0.38, "这套系统真正能做到的", size=13.5, weight="bold", ha="center")
+    txt(ax, bx + bw / 2, by + bh - 0.38, "这套系统真正能做到的", size=15, weight="bold", ha="center")
     rows = [("认出是哪一首歌", 0.945, TEAL),
             ("认出曲风（10 选 1）", 0.20, AMBER),
             ("精确到“第几秒”", 0.362, ROSE)]
     top = by + bh - 1.0
     for i, (lab, v, c) in enumerate(rows):
         yy = top - i * 1.02
-        txt(ax, bx + 0.35, yy + 0.30, lab, size=12, color=INK2)
+        txt(ax, bx + 0.35, yy + 0.30, lab, size=14.5, color=INK2)
         ax.add_patch(FancyBboxPatch((bx + 0.35, yy - 0.10), bw - 1.55, 0.24,
                                     boxstyle="round,pad=0,rounding_size=0.05",
                                     fc=GREY_P, ec="none", zorder=2))
         ax.add_patch(FancyBboxPatch((bx + 0.35, yy - 0.10), (bw - 1.55) * v, 0.24,
                                     boxstyle="round,pad=0,rounding_size=0.05",
                                     fc=c, ec="none", zorder=3))
-        txt(ax, bx + bw - 0.25, yy + 0.02, f"{v*100:.1f}%", size=12.5, ha="right",
+        txt(ax, bx + bw - 0.25, yy + 0.02, f"{v*100:.1f}%", size=14.5, ha="right",
             color=c, weight="bold")
 
     txt(ax, 6.4, 0.32, "结论：36.5% 不是“复现得差”，而是 1 秒脑电里能拿到的信息就到这儿",
-        size=12.5, color=INK2, ha="center", weight="bold")
+        size=14.5, color=INK2, ha="center", weight="bold")
     save(fig, "13_ceiling.png")
 
 
@@ -636,18 +650,18 @@ def fig_not_original():
     fig, ax = new_fig(12.8, 5.2)
     txt(ax, 6.4, 4.72, "三个必须主动交代的事实", size=19, weight="bold", ha="center")
     items = [
-        ("batch 只能开到 128", "原文用 500，3090 的 24G 显存放不下", "唯一妥协，不回避", ROSE),
-        ("音乐编码器实际用 Whisper", "论文写 CLAP，代码默认 Whisper；两者对照持平", "以代码为准", AMBER),
-        ("生成的不是原曲", "15600 维压到 512 维，同一输入两次结果都不同", "是“语义级重建”", PURPLE),
+        ("batch 只能开到 128", "原文用 500，3090 的 24G\n显存放不下", "唯一妥协，不回避", ROSE),
+        ("音乐编码器实际用 Whisper", "论文写 CLAP，代码默认\nWhisper；两者对照持平", "以代码为准", AMBER),
+        ("生成的不是原曲", "15600 维压到 512 维，同一\n输入两次结果都不同", "是“语义级重建”", PURPLE),
     ]
     for i, (t, d, tag, c) in enumerate(items):
         x = 0.7 + i * 4.05
         box(ax, x, 0.95, 3.7, 3.25, "white", ec=c, lw=1.6)
-        txt(ax, x + 1.85, 3.78, f"0{i+1}", size=13, color=c, ha="center", weight="bold")
+        txt(ax, x + 1.85, 3.78, f"0{i+1}", size=14.5, color=c, ha="center", weight="bold")
         txt(ax, x + 1.85, 3.22, t, size=14.5, weight="bold", ha="center")
-        txt(ax, x + 1.85, 2.28, d, size=10.6, color=INK2, ha="center", va="center", linespacing=1.7)
+        txt(ax, x + 1.85, 2.28, d, size=14.5, color=INK2, ha="center", va="center", linespacing=1.7)
         box(ax, x + 0.45, 1.20, 2.8, 0.45, "white", ec=c, lw=1.0, r=0.06)
-        txt(ax, x + 1.85, 1.42, tag, size=10.6, color=c, ha="center")
+        txt(ax, x + 1.85, 1.42, tag, size=14.5, color=c, ha="center")
     save(fig, "14_not_original.png")
 
 
@@ -655,27 +669,27 @@ def fig_not_original():
 # 15 · 路线图 / 后续
 # =====================================================================
 def fig_roadmap():
-    fig, ax = new_fig(12.8, 4.6)
+    fig, ax = new_fig(12.8, 4.2)
     steps = [
         ("现在", "能认出歌，\n认不出是哪一秒", TEAL),
         ("近期", "补 H 子集，\n把训练步数跑满", AMBER),
         ("中期", "加长上下文，\n补“第几秒”信息", PURPLE),
         ("远期", "接受 song-level，\n重新定义任务指标", ROSE),
     ]
-    w, h, gap = 2.85, 2.0, 0.42
+    w, h, gap = 2.84, 2.20, 0.40
     x_total = 4 * w + 3 * gap
     x0 = (12.8 - x_total) / 2
-    y = 1.5
+    y = 1.34
     for i, (tag, desc, c) in enumerate(steps):
         x = x0 + i * (w + gap)
         box(ax, x, y, w, h, "white", ec=c, lw=1.7)
-        ax.add_patch(Rectangle((x + 0.001, y + h - 0.14), w - 0.002, 0.14, fc=c, ec="none", zorder=3))
-        txt(ax, x + w / 2, y + h - 0.50, tag, size=14, weight="bold", color=c, ha="center")
-        txt(ax, x + w / 2, y + 0.68, desc, size=11.2, color=INK2, ha="center", va="center", linespacing=1.8)
+        box(ax, x, y + h - 0.15, w, 0.15, c, ec=c, lw=0, r=0.02, z=3)
+        txt(ax, x + w / 2, y + h - 0.50, tag, size=14.5, weight="bold", color=c, ha="center")
+        txt(ax, x + w / 2, y + 0.98, desc, size=15, color=INK2, ha="center", va="center", linespacing=1.85)
         if i < 3:
             arrow(ax, (x + w + 0.03, y + h / 2), (x + w + gap - 0.03, y + h / 2),
                   color="#B8B3AE", lw=2.2, ms=17)
-    txt(ax, 6.4, 0.68, "路线清晰，但每一步都要靠实验说话", size=12, color=MUTE, ha="center")
+    txt(ax, 6.4, 0.36, "路线清晰，但每一步都要靠实验说话", size=14.5, color=MUTE, ha="center")
     save(fig, "15_roadmap.png")
 
 
