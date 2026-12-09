@@ -382,13 +382,15 @@ def fig_diffusion():
 # =====================================================================
 def fig_metrics():
     fig, ax = new_fig(12.8, 5.6)
-    ax_ = fig.add_axes([0.105, 0.34, 0.855, 0.455])
+    ax_ = fig.add_axes([0.105, 0.335, 0.855, 0.415])
     names = ["CLAP 分数\n（听感像不像）", "10 选 1 曲风\n（风格对不对）", "50 选 1 识别\n（精确到秒）", "14 选 1 识别\n（认歌）"]
     ours = [0.686, 0.200, 0.365, 0.862]
     paper = [0.683, 0.203, 0.487, 0.692]
     chance = [0.0, 0.10, 0.02, 1 / 14]
     x = np.arange(4) * 1.0
     bw = 0.29
+    # 落后一组的浅色底带（画在柱子下面，代替穿图的箭头标注）
+    ax_.axvspan(x[2] - 0.46, x[2] + 0.46, color=ROSE_P, alpha=0.55, zorder=1, lw=0)
     ax_.bar(x - bw / 2 - 0.01, ours, bw, label="本项目复现", color=AMBER, zorder=3)
     ax_.bar(x + bw / 2 + 0.01, paper, bw, label="原论文", color="#A8A29E", zorder=3)
     ax_.plot([], [], color=ROSE, lw=2.2, ls=(0, (4, 2)), label="瞎猜的基线")
@@ -396,9 +398,9 @@ def fig_metrics():
         if c > 0.005:
             ax_.plot([xx - 0.23, xx + 0.23], [c, c], color=ROSE, lw=2.2, ls=(0, (4, 2)), zorder=4)
     for xx, v in zip(x - bw / 2 - 0.01, ours):
-        ax_.text(xx, v + 0.02, f"{v*100:.1f}%", ha="center", fontsize=14.5, color=AMBER, fontweight="bold")
+        ax_.text(xx, v + 0.022, f"{v*100:.1f}%", ha="center", fontsize=14.5, color=AMBER, fontweight="bold")
     for xx, v in zip(x + bw / 2 + 0.01, paper):
-        ax_.text(xx, v + 0.02, f"{v*100:.1f}%", ha="center", fontsize=14.5, color=INK2)
+        ax_.text(xx, v + 0.022, f"{v*100:.1f}%", ha="center", fontsize=14.5, color=INK2)
     ax_.set_xticks(x); ax_.set_xticklabels(names, fontsize=14.5, color=INK2)
     ax_.set_xlim(-0.55, 3.55)
     ax_.set_ylim(0, 1.0)
@@ -410,11 +412,18 @@ def fig_metrics():
     for sp in ["left", "bottom"]:
         ax_.spines[sp].set_color("#D6D3D1")
     ax_.tick_params(axis="both", length=0)
-    ax_.legend(loc="upper left", frameon=False, fontsize=14.5, ncol=3, bbox_to_anchor=(0.0, 1.14))
 
-    ax_.annotate("唯一落后的一项\n差 12.2 个百分点", xy=(x[2] - 0.02, 0.50), xytext=(x[2] - 0.78, 0.78),
-                 fontsize=15, color=ROSE, fontweight="bold", ha="center",
-                 arrowprops=dict(arrowstyle="-|>", color=ROSE, lw=1.6, connectionstyle="arc3,rad=0.25"))
+    # 图例放到坐标区上方独立的空白带，不再压 100% 刻度
+    ax_.legend(loc="lower left", frameon=False, fontsize=14.5, ncol=3,
+               bbox_to_anchor=(0.0, 1.015), handlelength=1.8, columnspacing=2.2,
+               borderaxespad=0.0)
+    # 落后说明放在 50 选 1 组的正上方，短箭头垂直指入柱间空隙
+    ax_.annotate("唯一落后的一项：差 12.2 个百分点",
+                 xy=(x[2], 0.575), xytext=(x[2], 0.755),
+                 fontsize=14.5, color=ROSE, fontweight="bold", ha="center", va="bottom",
+                 arrowprops=dict(arrowstyle="-|>", color=ROSE, lw=1.5,
+                                 shrinkA=3, shrinkB=1, mutation_scale=13,
+                                 connectionstyle="arc3,rad=0"))
     fig.text(0.5, 0.935, "四项指标：三项达标或超越，一项落后", fontsize=18,
              color=INK, fontweight="bold", ha="center")
     fig.text(0.5, 0.075, "CLAP 与曲风考的是“生成像不像”，50 / 14 选一考的是“检索认不认得出”",
@@ -506,38 +515,42 @@ def fig_simgap():
 # =====================================================================
 def fig_exclusions():
     fig, ax = new_fig(12.8, 5.4)
-    txt(ax, 6.4, 5.14, "九个被怀疑过的“病因”，逐条排除", size=20, weight="bold", ha="center")
-    txt(ax, 6.4, 4.70, "每次只改一个变量，其余全部冻结 —— 控制变量法", size=14.5, color=MUTE, ha="center")
+    txt(ax, 6.4, 5.16, "九个被怀疑过的“病因”，逐条排除", size=20, weight="bold", ha="center")
+    txt(ax, 6.4, 4.74, "每次只改一个变量，其余全部冻结；基线 36.2%，判定标准是提升超过 3 个百分点",
+        size=14.5, color=MUTE, ha="center")
 
+    # (小标题, 改了什么, 结果, 结果语气)
     items = [
-        ("负样本不够", "batch 从 128 撑到 500", "16.3%"),
-        ("记忆库太小", "存历史样本当额外干扰项", "28.9%"),
-        ("聚合方式", "求平均 → 取最大", "29.7%"),
-        ("窗口太短", "1 秒 → 2 秒", "26.6%"),
-        ("切片太粗", "patch 50 → 25", "31.4%"),
-        ("损失函数", "换成 DCL 形式", "持平"),
-        ("对齐目标", "Whisper → CLAP", "持平"),
-        ("编码器底座", "换成 LaBraM", "崩溃 3.6%"),
-        ("数据增强", "用 CVAE 合成脑电", "不配歌"),
+        ("负样本不够", "batch 128 → 500", "16.3%", "worse"),
+        ("记忆库太小", "存历史样本当干扰项", "28.9%", "worse"),
+        ("聚合方式", "求平均 → 取最大", "29.7%", "worse"),
+        ("窗口太短", "1 秒 → 2 秒", "26.6%", "worse"),
+        ("切片太粗", "patch 50 → 25", "31.4%", "worse"),
+        ("损失函数", "换成 DCL 形式", "无提升", "flat"),
+        ("对齐目标", "Whisper → CLAP", "无提升", "flat"),
+        ("编码器底座", "换成 LaBraM", "崩溃 3.6%", "crash"),
+        ("数据增强", "CVAE 合成脑电", "配不上对", "flat"),
     ]
     cols, rows = 3, 3
-    bw, bh = 3.94, 1.04
-    gx, gy = 0.30, 0.20
+    bw, bh = 3.94, 1.00
+    gx, gy = 0.30, 0.22
     x_total = cols * bw + (cols - 1) * gx
     x_start = (12.8 - x_total) / 2
-    y_start = 3.34
-    for i, (title, how, res) in enumerate(items):
+    y_start = 3.30
+    for i, (title, how, res, kind) in enumerate(items):
         r, c = divmod(i, cols)
         x = x_start + c * (bw + gx)
         y = y_start - r * (bh + gy)
         box(ax, x, y, bw, bh, "white", ec="#E7E5E4", lw=1.2)
         ax.add_patch(Rectangle((x, y + 0.12), 0.09, bh - 0.24, fc=ROSE, ec="none", zorder=3))
-        txt(ax, x + 0.30, y + bh - 0.26, title, size=15.5, weight="bold")
-        txt(ax, x + 0.30, y + bh - 0.66, how, size=14.5, color=MUTE)
-        txt(ax, x + bw - 0.20, y + 0.24, res, size=14.5, color=ROSE, ha="right", weight="bold")
-        txt(ax, x + 0.30, y + 0.20, "↓ 对比基线 36.2%", size=14.5, color="#A8A29E")
+        txt(ax, x + 0.30, y + bh - 0.24, title, size=15.5, weight="bold")
+        txt(ax, x + 0.30, y + 0.28, how, size=14.5, color=MUTE)
+        # 结果：右上角，红色=下降/崩溃，灰色=无提升
+        color = {"worse": ROSE, "crash": ROSE, "flat": MUTE}[kind]
+        txt(ax, x + bw - 0.20, y + bh - 0.24, res, size=15, color=color, ha="right",
+            va="center", weight="bold")
 
-    txt(ax, 6.4, 0.30, "九次“对症下药”全部无效 → 说明这些都不是病根", size=14.5,
+    txt(ax, 6.4, 0.34, "九次“对症下药”全部无效 → 说明这些都不是病根", size=15,
         color=AMBER, ha="center", weight="bold")
     save(fig, "10_exclusions.png")
 
